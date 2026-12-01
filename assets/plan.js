@@ -22,7 +22,8 @@ function mountPlan(n, { prompts, input, expected, ask = "What answer does it giv
   const input_ = box.querySelector("input");
   const button = box.querySelector("button");
   const msg = box.querySelector(".gate-msg");
-  const squash = (s) => String(s).replace(/\s+/g, "").replace(/['"]/g, "").toLowerCase();
+  // Loose compare: ignores spaces, quotes and brackets, and reads "->" as a comma, so "[3, 2, 1]", "3,2,1" and "3 -> 2 -> 1" match, and None matches null.
+  const squash = (s) => String(s).replace(/->/g, ",").replace(/[\s'"\[\]()]/g, "").toLowerCase().replace(/none/g, "null");
   ex.hidden = true;
 
   button.addEventListener("click", () => {

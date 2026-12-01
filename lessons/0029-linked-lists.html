@@ -1,0 +1,324 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Linked Lists</title>
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<main>
+  <p class="kicker">Lesson 29 · Interview practice · New pattern: linked lists</p>
+  <h1>Linked lists</h1>
+  <p class="meta">About 75-90 minutes · Three warm-ups, a short tour of nodes, then three Easies and a Medium bonus, all from the <a href="../reference/neetcode-150.html">NeetCode 150</a> Linked List section · Your win: every hand check right, and fewer than 3 runs on each problem</p>
+
+  <p class="lede">Every pattern so far has used a Python list, where <code>nums[3]</code> jumps straight to an item. A <strong>linked list</strong> has no indexes. Each item lives in its own <strong>node</strong>, and each node only knows where the <em>next</em> node is. Interviewers like it because it's all about keeping track of what each name points to, and one wrong line loses half the list. The plan-first step from <a href="0028-plan-before-code.html">Lesson 28</a> stays: each editor opens after you've written the plan and followed it by hand.</p>
+
+  <h2>Warm-up: three slips you've made before</h2>
+  <div class="recall" data-skill="python-builtins-recall" data-prompt="<code>a</code> and <code>b</code> are ints. Type the expression for <code>a</code> divided by <code>b</code>, rounded <strong>toward zero</strong>, so <code>-7</code> and <code>2</code> give <code>-3</code>." data-answers="int(a / b) || int(a/b)" data-why="a // b rounds down, so -7 // 2 is -4. int(a / b) divides exactly, then int() drops the fraction, which rounds toward zero: -3. You met this in Lesson 27's RPN problem."></div>
+
+  <pre><code>def spread(nums):
+    min = nums[0]
+    for n in nums:
+        if n &lt; min:
+            min = n
+    return max(nums) - min</code></pre>
+  <div class="quiz" data-skill="python-shadow-builtins">
+    <p class="q">What does <code>spread([4, 1, 6])</code> do?</p>
+    <div class="options">
+      <button data-why="min is hidden here, but the code never calls min(...). It only reads the number stored in it. max is never reassigned, so max(nums) still works. A hidden built-in only breaks when you call it.">TypeError, int not callable</button>
+      <button data-correct data-why="The name min now holds a number, 1 by the end. The code never calls min(...), so nothing breaks. max was never reassigned, so max(nums) is 6, and 6 - 1 is 5. It works, but one later call to min(...) in this function would crash. Pick names like lowest.">Returns five</button>
+      <button data-why="min is assigned on line 2, so the name exists. NameError means a name was never given a value.">NameError on min</button>
+      <button data-why="6 is the biggest number. The function returns biggest minus smallest, 6 - 1.">Returns six</button>
+    </div>
+  </div>
+
+  <pre><code>def total(nums):
+    t = 0
+    for i in nums:
+        t += nums[i]
+    return t</code></pre>
+  <div class="quiz" data-skill="index-vs-value">
+    <p class="q">What does <code>total([5, 0, 1])</code> do?</p>
+    <div class="options">
+      <button data-correct data-why="for i in nums gives the items, 5 then 0 then 1, not positions. The first step reads nums[5], and the list only has positions 0 to 2. IndexError. Either loop for n in nums and add n, or loop for i in range(len(nums)) and add nums[i].">IndexError, list index</button>
+      <button data-why="6 is the intent. But i holds each item, so the first step reads nums[5], which doesn't exist.">Returns the sum, six</button>
+      <button data-why="It never gets to add anything. The first step already reads nums[5].">Returns five</button>
+      <button data-why="Indexing a list with an int is allowed. The trouble is that 5 is past the end.">TypeError on indexing</button>
+    </div>
+  </div>
+
+  <h2>Nodes</h2>
+  <p>LeetCode gives you this class. You don't write it, but you need to know its two fields:</p>
+  <pre><code>class ListNode:
+    def __init__(self, val=0, next=None):
+        self.val = val      # the item stored here
+        self.next = next    # the next node, or None at the end</code></pre>
+  <p>The list <code>1 -> 2 -> 3</code> is three nodes. The first is called the <strong>head</strong>, and it's all you're given. The last node's <code>next</code> is <code>None</code>, which marks the end. An empty list is just <code>head = None</code>. To reach the third item there's no <code>[2]</code>: you start at the head and follow <code>.next</code> twice.</p>
+  <p>Run this to see the standard walk. Then change it: print only the last value, or count the nodes.</p>
+  <div id="play-1"></div>
+
+  <pre><code>a = ListNode(4)
+b = ListNode(7)
+c = ListNode(9)
+a.next = b
+b.next = c</code></pre>
+  <div class="quiz" data-skill="linked-list-basics">
+    <p class="q">What is <code>a.next.next.val</code>?</p>
+    <div class="options">
+      <button data-why="a.next is b, the node holding 7. One more .next is needed.">7</button>
+      <button data-correct data-why="a.next is b. b.next is c. c.val is 9. Read the dots left to right, one hop each.">9</button>
+      <button data-why="4 is a.val. Each .next moves one node along.">4</button>
+      <button data-why="Every hop lands on a real node: a to b, b to c. You'd only get AttributeError by asking for .val on None, one hop past c.">AttributeError on None</button>
+    </div>
+  </div>
+
+  <pre><code>def count(head):
+    n = 0
+    node = head
+    while node.next:
+        n += 1
+        node = node.next
+    return n</code></pre>
+  <div class="quiz" data-skill="linked-list-basics">
+    <p class="q">With the same nodes, what does <code>count(a)</code> return for <code>4 -> 7 -> 9</code>?</p>
+    <div class="options">
+      <button data-why="3 is the intent. But the loop checks node.next, so it stops while standing on 9 and never counts it.">3</button>
+      <button data-correct data-why="It counts moves, not nodes. From 4 to 7 is 1, from 7 to 9 is 2, then 9.next is None and the loop stops. Also, count(None) would crash, because None has no .next. The usual walk is while node:, which visits every node and handles an empty list.">2</button>
+      <button data-why="The loop runs while there's a next node: 4 has one, 7 has one, 9 doesn't. That's two steps.">1</button>
+      <button data-why="node starts at a, a real node, so node.next is fine. It's only count(None) that would crash.">AttributeError on None</button>
+    </div>
+  </div>
+
+  <pre><code>a.next = None
+node = a
+while node:
+    print(node.val)
+    node = node.next</code></pre>
+  <div class="quiz" data-skill="linked-list-basics">
+    <p class="q">Same three nodes. What does this print?</p>
+    <div class="options">
+      <button data-why="b and c still exist, and b.next is still c. But nothing leads from a to b any more, so a walk from a never reaches them.">4, then 7, then 9</button>
+      <button data-correct data-why="Setting a.next = None cut the link. The walk prints 4, then node becomes None and stops. 7 and 9 are still there, but if no name points at b, you can never get back to them. That's the main danger in linked list code: before you overwrite a .next, make sure something else still holds what it pointed to.">Only 4</button>
+      <button data-why="a itself is fine. Only its link to b was cut.">Nothing at all</button>
+      <button data-why="Assigning None to .next is allowed. It's how every list ends.">An AttributeError</button>
+    </div>
+  </div>
+
+  <div class="callout">
+    <p><strong>How tests show lists here.</strong> Your function returns a node, and each test turns it back into its values, head first. So a returned <code>3 -> 2 -> 1</code> shows as <code>[3, 2, 1]</code>, and a returned <code>None</code> shows as <code>[]</code>. In the hand checks and predictions you can type <code>3, 2, 1</code> or <code>3 -> 2 -> 1</code>.</p>
+  </div>
+
+  <h2>How to work each problem</h2>
+  <ol>
+    <li>Write the plan in plain English. For linked lists, say <strong>which names you carry and what each points to</strong>.</li>
+    <li>Follow the plan by hand on the small input. Draw boxes and arrows on paper if it helps. Fix the plan, not the code, if the hand answer is wrong.</li>
+    <li>Code exactly that plan. Read it once for names: is each one assigned in this function?</li>
+    <li>Predict what your code returns on the smallest example, then run.</li>
+  </ol>
+
+  <h2>Problem 1: Reverse Linked List</h2>
+  <div id="timer-1"></div>
+  <p class="small"><a href="https://leetcode.com/problems/reverse-linked-list/">LeetCode 206</a>, Easy. <a href="../reference/neetcode-150.html">NeetCode 150</a>, Linked List. Statements here are written from memory, as LeetCode blocks automated reading.</p>
+  <p>Given the <code>head</code> of a linked list, reverse it and return the new head. O(n) time. Try for O(1) extra space: change the <code>.next</code> links in place, without building a Python list.</p>
+  <p><strong>Examples:</strong> <code>1 -> 2</code> gives <code>2 -> 1</code>. <code>1 -> 2 -> 3 -> 4 -> 5</code> gives <code>5 -> 4 -> 3 -> 2 -> 1</code>. An empty list (<code>None</code>) gives <code>None</code>.</p>
+  <div id="plan-1"></div>
+  <div id="predict-1"></div>
+  <div id="ex-1"></div>
+  <details data-solution="reverse-list-hint">
+    <summary>Stuck for 6 minutes? Show a hint</summary>
+    <p>Carry two names: <code>prev</code> (starts as <code>None</code>) and <code>curr</code> (starts at <code>head</code>). At each node, first save <code>curr.next</code> in a third name, then point <code>curr.next</code> back at <code>prev</code>, then move <code>prev</code> and <code>curr</code> one step on. When <code>curr</code> is <code>None</code>, <code>prev</code> is the new head.</p>
+  </details>
+
+  <h2>Problem 2: Merge Two Sorted Lists</h2>
+  <div id="timer-2"></div>
+  <p class="small"><a href="https://leetcode.com/problems/merge-two-sorted-lists/">LeetCode 21</a>, Easy. <a href="../reference/neetcode-150.html">NeetCode 150</a>, Linked List.</p>
+  <p><code>list1</code> and <code>list2</code> are heads of two linked lists, each sorted from smallest to biggest. Join their nodes into one sorted list and return its head. Either list can be empty. O(n + m).</p>
+  <p><strong>Examples:</strong> empty and <code>0</code> gives <code>0</code>. <code>1 -> 2 -> 4</code> and <code>1 -> 3 -> 4</code> give <code>1 -> 1 -> 2 -> 3 -> 4 -> 4</code>. Both empty gives an empty list.</p>
+  <div id="plan-2"></div>
+  <div id="predict-2"></div>
+  <div id="ex-2"></div>
+  <details data-solution="merge-lists-hint">
+    <summary>Stuck for 7 minutes? Show a hint</summary>
+    <p>The trick is a <strong>dummy node</strong>: <code>dummy = ListNode()</code> and <code>tail = dummy</code>. It's a fake node in front of the answer, so you never have to ask "is this the first node?". While both lists still have nodes, attach the smaller front node to <code>tail.next</code>, and move that list and <code>tail</code> one step on. After the loop, one list may have nodes left: attach all of them with one line. Return <code>dummy.next</code>.</p>
+  </details>
+
+  <h2>Problem 3: Linked List Cycle</h2>
+  <div id="timer-3"></div>
+  <p class="small"><a href="https://leetcode.com/problems/linked-list-cycle/">LeetCode 141</a>, Easy. <a href="../reference/neetcode-150.html">NeetCode 150</a>, Linked List.</p>
+  <p>Return <code>True</code> if the list has a <strong>cycle</strong>: some node's <code>next</code> points back to an earlier node, so a walk would never reach <code>None</code>. Otherwise return <code>False</code>. Your function only gets <code>head</code>. The tests describe the cycle with "tail links to index 1", meaning the last node's <code>next</code> is the node at position 1, but your code never sees that number. O(n).</p>
+  <p><strong>Examples:</strong> <code>1</code> with no cycle gives <code>False</code>. <code>3 -> 2 -> 0 -> -4</code> with the tail linking to index 1 (the node <code>2</code>) gives <code>True</code>. <code>1 -> 2</code> with the tail linking to index 0 gives <code>True</code>.</p>
+  <div id="plan-3"></div>
+  <div id="predict-3"></div>
+  <div id="ex-3"></div>
+  <details data-solution="list-cycle-hint">
+    <summary>Stuck for 6 minutes? Show a hint</summary>
+    <p>Walk the list and keep a <code>set</code> of the <strong>nodes</strong> you've visited. Put the node itself in the set, not its <code>.val</code>, because two different nodes can hold the same value. If you reach a node that's already in the set, you've gone round a loop. If you reach <code>None</code>, there's no loop.</p>
+  </details>
+
+  <h2>Bonus: Remove Nth Node From End of List</h2>
+  <div id="timer-4"></div>
+  <p class="small"><a href="https://leetcode.com/problems/remove-nth-node-from-end-of-list/">LeetCode 19</a>, Medium. <a href="../reference/neetcode-150.html">NeetCode 150</a>, Linked List.</p>
+  <p>Remove the <code>n</code>th node <strong>counting from the end</strong> (<code>n = 1</code> is the last node) and return the head. <code>n</code> is always between 1 and the length of the list. Aim for one pass.</p>
+  <p><strong>Examples:</strong> <code>1 -> 2</code>, <code>n = 1</code> gives <code>1</code>. <code>1 -> 2 -> 3 -> 4 -> 5</code>, <code>n = 2</code> gives <code>1 -> 2 -> 3 -> 5</code>. <code>1</code>, <code>n = 1</code> gives an empty list.</p>
+  <div class="quiz" data-skill="pattern-recognition">
+    <p class="q">Which idea finds the node to remove in one pass?</p>
+    <div class="options">
+      <button data-why="A window works over a run of items you add to and remove from. Here you need to know where the end is while you're still n nodes before it.">Sliding window of size n</button>
+      <button data-why="A stack would work, but it stores every node, which is O(n) extra space. There's an O(1) way.">Push every node on a stack</button>
+      <button data-correct data-why="Start two pointers at the front and move one of them n steps ahead. Then move both together. When the front one reaches the end, the back one is n nodes from the end, just before the node to remove. It's two pointers with a fixed gap, like a fixed window.">Two pointers, n nodes apart</button>
+      <button data-why="Binary search needs to jump to a middle position. A linked list can only walk one node at a time.">Binary search on positions</button>
+    </div>
+  </div>
+  <div id="plan-4"></div>
+  <div id="predict-4"></div>
+  <div id="ex-4"></div>
+  <details data-solution="remove-nth-hint">
+    <summary>Stuck for 8 minutes? Show a hint</summary>
+    <p>Put a dummy node in front of <code>head</code>, so removing the head works like removing any other node. Start <code>fast</code> and <code>slow</code> at the dummy. Move <code>fast</code> forward <code>n</code> times. Then move both until <code>fast.next</code> is <code>None</code>. Now <code>slow.next</code> is the node to remove, so skip it: <code>slow.next = slow.next.next</code>. Return <code>dummy.next</code>.</p>
+  </details>
+
+  <h2>After the set</h2>
+  <p>Watch NeetCode's videos for 206, 21, 141 and 19 (linked in the <a href="../reference/neetcode-150.html">tracker</a>), then submit on LeetCode. For 141, the video shows a second way with O(1) space: a slow pointer moving one node at a time and a fast one moving two. If there's a loop, fast eventually laps slow and they meet. Then read the <a href="../reference/linked-list-cheatsheet.html">linked list cheat sheet</a>. <strong>Source:</strong> the <a href="https://www.techinterviewhandbook.org/algorithms/linked-list/">Tech Interview Handbook's linked list page</a>, which recommends the dummy node and the fast-and-slow pointers used here.</p>
+  <p>Previous: <a href="0028-plan-before-code.html">Lesson 28</a> (do it first if you haven't). Next: <a href="0030-trees-and-recursion.html">Lesson 30</a>, trees, on a different day.</p>
+
+  <h2>Your results</h2>
+  <p>Paste this into the chat. Your written plans appear in it.</p>
+  <div id="results"></div>
+
+  <p class="next"><strong>Ask me anything.</strong> If the arrows get confusing, paste your plan and the step where you lose track, and I'll draw it out with you.</p>
+</main>
+
+<script src="../assets/quiz.js"></script>
+<script src="../assets/recall.js"></script>
+<script src="../assets/timer.js"></script>
+<script src="../assets/python-playground.js"></script>
+<script src="../assets/structures.js"></script>
+<script src="../assets/python-exercise.js"></script>
+<script src="../assets/plan.js"></script>
+<script src="../assets/predict.js"></script>
+<script src="../assets/progress.js"></script>
+<script>
+  mountPlayground(document.getElementById("play-1"), {
+    code: [
+      "class ListNode:",
+      "    def __init__(self, val=0, next=None):",
+      "        self.val = val",
+      "        self.next = next",
+      "",
+      "head = ListNode(1, ListNode(2, ListNode(3)))   # 1 -> 2 -> 3",
+      "node = head",
+      "while node:",
+      "    print(node.val)",
+      "    node = node.next",
+      "print(\"after the loop, node is\", node)",
+    ].join("\n"),
+  });
+
+  // Plans and predictions must be mounted before mountResults, so the results panel lists them.
+  // Each hand check uses an input whose answer is NOT on the page, and asks for something a wrong plan gets wrong.
+  mountPlan(1, {
+    prompts: ["Which names do you carry as you walk, and what does each point to at the start?", "At one node, what do you change, and in what order? Why does the order matter?", "When do you stop, and which node do you return?"],
+    input: "8 -> 3 -> 5", expected: 8,
+    ask: "Right after your plan has handled the node 3, where does 3's next point? Type a value, or None.",
+  });
+  mountPlan(2, {
+    prompts: ["Which names do you carry, and what does each point to?", "At each step, how do you pick the next node, and what moves?", "What happens when one list runs out, and what do you return?"],
+    input: "list1 = 2 -> 6, list2 = 1 -> 3 -> 9", expected: 9,
+    ask: "When your loop ends because one list has run out, which values are left in the other list? Type them in order.",
+  });
+  mountPlan(3, {
+    prompts: ["What do you walk with, and what do you keep as you go?", "How do you know you've come round a loop?", "How do you know there is no loop?"],
+    input: "4 -> 7 -> 2 -> 7, where the second 7 is the last node (its next is None)", expected: "False",
+    ask: "What does your plan return?",
+  });
+  mountPlan(4, {
+    prompts: ["Which names do you carry, and where do they start?", "How do they move, and when do you stop?", "How do you remove the node, and what if it's the head?"],
+    input: "6 -> 2 -> 8 -> 4 -> 5, n = 4", expected: 6,
+    ask: "Which node's next does your plan change? Type that node's value.",
+  });
+  mountPredict(1, { skill: "implement-reverse-list", example: "1 -> 2", expected: [2, 1] });
+  mountPredict(2, { skill: "implement-merge-lists", example: "empty and 0", expected: [0] });
+  mountPredict(3, { skill: "implement-list-cycle", example: "1, no cycle", expected: false });
+  mountPredict(4, { skill: "implement-remove-nth", example: "1 -> 2, n = 1", expected: [1] });
+  mountResults(document.getElementById("results"), { lesson: "Lesson 29: Linked lists" });
+  [[1, 15], [2, 20], [3, 15], [4, 25]].forEach(([n, m]) =>
+    mountTimer(document.getElementById("timer-" + n), { label: "problem " + n, minutes: m }));
+
+
+  const range = (a, b) => Array.from({ length: b - a }, (_, i) => a + i);
+  const starter = (sig) => "# class ListNode:\n#     def __init__(self, val=0, next=None):\n#         self.val = val\n#         self.next = next\n\ndef " + sig + ":\n    ";
+
+  const long = range(1, 501);
+  mountExercise(document.getElementById("ex-1"), {
+    starter: starter("reverse_list(head)"),
+    skill: "implement-reverse-list",
+    fn: "reverse_list",
+    prelude: LIST_PRELUDE,
+    call: "_list_in_list_out",
+    cases: [
+      { label: "1 -> 2", args: [[1, 2]], expected: [2, 1] },
+      { label: "1 -> 2 -> 3 -> 4 -> 5", args: [[1, 2, 3, 4, 5]], expected: [5, 4, 3, 2, 1] },
+      { label: "empty list", args: [[]], expected: [] },
+      { label: "one node, 7", args: [[7]], expected: [7], hidden: true },
+      { label: "repeated values, 1 -> 1 -> 2", args: [[1, 1, 2]], expected: [2, 1, 1], hidden: true },
+      { label: "500 nodes", args: [long], expected: [...long].reverse(), hidden: true },
+    ],
+  });
+
+  const evens = range(0, 300).map((x) => 2 * x), odds = range(0, 300).map((x) => 2 * x + 1);
+  mountExercise(document.getElementById("ex-2"), {
+    starter: starter("merge_two_lists(list1, list2)"),
+    skill: "implement-merge-lists",
+    fn: "merge_two_lists",
+    prelude: LIST_PRELUDE,
+    call: "_two_lists_in_list_out",
+    cases: [
+      { label: "empty and 0", args: [[], [0]], expected: [0] },
+      { label: "1 -> 2 -> 4 and 1 -> 3 -> 4", args: [[1, 2, 4], [1, 3, 4]], expected: [1, 1, 2, 3, 4, 4] },
+      { label: "both empty", args: [[], []], expected: [] },
+      { label: "list1 runs out first, 1 -> 2 and 3 -> 4 -> 5", args: [[1, 2], [3, 4, 5]], expected: [1, 2, 3, 4, 5], hidden: true },
+      { label: "list2 runs out first, 5 -> 6 -> 7 and 1", args: [[5, 6, 7], [1]], expected: [1, 5, 6, 7], hidden: true },
+      { label: "list2 empty, 2 -> 3 and empty", args: [[2, 3], []], expected: [2, 3], hidden: true },
+      { label: "negatives and repeats, -3 -> 0 -> 0 and -3 -> 2", args: [[-3, 0, 0], [-3, 2]], expected: [-3, -3, 0, 0, 2], hidden: true },
+      { label: "300 evens and 300 odds", args: [evens, odds], expected: range(0, 600), hidden: true },
+    ],
+  });
+
+  const big = range(0, 5000);
+  mountExercise(document.getElementById("ex-3"), {
+    starter: starter("has_cycle(head)"),
+    skill: "implement-list-cycle",
+    fn: "has_cycle",
+    prelude: LIST_PRELUDE,
+    call: "_cycle_list_in",
+    cases: [
+      { label: "1, no cycle", args: [[1], -1], expected: false },
+      { label: "3 -> 2 -> 0 -> -4, tail links to index 1", args: [[3, 2, 0, -4], 1], expected: true },
+      { label: "1 -> 2, tail links to index 0", args: [[1, 2], 0], expected: true },
+      { label: "empty list", args: [[], -1], expected: false, hidden: true },
+      { label: "one node pointing to itself", args: [[1], 0], expected: true, hidden: true },
+      { label: "same value three times, no cycle, 1 -> 1 -> 1", args: [[1, 1, 1], -1], expected: false, hidden: true },
+      { label: "5,000 nodes, tail links to index 2,500", args: [big, 2500], expected: true, maxMs: 200, hidden: true },
+      { label: "5,000 nodes, no cycle", args: [big, -1], expected: false, maxMs: 200, hidden: true },
+    ],
+  });
+
+  mountExercise(document.getElementById("ex-4"), {
+    starter: starter("remove_nth_from_end(head, n)"),
+    skill: "implement-remove-nth",
+    fn: "remove_nth_from_end",
+    prelude: LIST_PRELUDE,
+    call: "_list_in_list_out",
+    cases: [
+      { label: "1 -> 2, n = 1", args: [[1, 2], 1], expected: [1] },
+      { label: "1 -> 2 -> 3 -> 4 -> 5, n = 2", args: [[1, 2, 3, 4, 5], 2], expected: [1, 2, 3, 5] },
+      { label: "1, n = 1", args: [[1], 1], expected: [] },
+      { label: "remove the head, 1 -> 2 -> 3, n = 3", args: [[1, 2, 3], 3], expected: [2, 3], hidden: true },
+      { label: "remove the last, 1 -> 2 -> 3, n = 1", args: [[1, 2, 3], 1], expected: [1, 2], hidden: true },
+      { label: "500 nodes, n = 250", args: [long, 250], expected: long.filter((x) => x !== 251), hidden: true },
+    ],
+  });
+</script>
+</body>
+</html>

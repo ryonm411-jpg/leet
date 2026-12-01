@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tree Cheatsheet</title>
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<main>
+  <p class="kicker">Reference</p>
+  <h1>Tree cheatsheet</h1>
+  <p class="meta">Learned in <a href="../lessons/0030-trees-and-recursion.html">Lesson 30</a> · Read it after the lesson, not during · Sources: <a href="https://www.techinterviewhandbook.org/algorithms/tree/">Tech Interview Handbook, Tree</a> and <a href="https://www.techinterviewhandbook.org/algorithms/recursion/">Recursion</a></p>
+
+  <h2>The node, and LeetCode's list form</h2>
+  <pre><code>class TreeNode:
+    def __init__(self, val=0, left=None, right=None):
+        self.val = val
+        self.left = left
+        self.right = right</code></pre>
+  <p><code>[3, 9, 20, null, null, 15, 7]</code> is read row by row, left to right: 3 is the root, 9 and 20 are its children, then 9's two children (both missing), then 20's (15 and 7). Missing nodes get no child slots.</p>
+  <table>
+    <tr><th>Word</th><th>Meaning</th></tr>
+    <tr><td>Root</td><td>The top node, the one you're given</td></tr>
+    <tr><td>Leaf</td><td>A node with no children</td></tr>
+    <tr><td>Subtree</td><td>Any node together with everything below it</td></tr>
+    <tr><td>Depth / height</td><td>Nodes on the longest root-to-leaf path (LeetCode 104 counts nodes, not edges)</td></tr>
+  </table>
+
+  <h2>The recipe: answer from the two sides</h2>
+  <pre><code>def solve(root):
+    if root is None:            # 1. base case: what's the answer for an empty tree?
+        return EMPTY_ANSWER
+    left = solve(root.left)     # 2. trust the calls on each side
+    right = solve(root.right)
+    return combine(root.val, left, right)   # 3. combine</code></pre>
+  <table>
+    <tr><th>Problem</th><th>Empty tree</th><th>Combine</th></tr>
+    <tr><td>Sum of values</td><td><code>0</code></td><td><code>root.val + left + right</code></td></tr>
+    <tr><td>Max depth (104)</td><td><code>0</code></td><td><code>1 + max(left, right)</code></td></tr>
+    <tr><td>Invert (226)</td><td><code>None</code></td><td>swap the children, invert both, return <code>root</code></td></tr>
+  </table>
+
+  <h2>Two trees at once</h2>
+  <pre><code>def is_same_tree(p, q):
+    if p is None and q is None:
+        return True
+    if p is None or q is None or p.val != q.val:
+        return False
+    return is_same_tree(p.left, q.left) and is_same_tree(p.right, q.right)</code></pre>
+  <p>Subtree (572): at each node of the big tree, ask <code>is_same_tree(node, sub_root)</code>, else look left <strong>or</strong> right. O(n × m).</p>
+
+  <h2>Cost</h2>
+  <p>Visiting every node once is O(n) time. The extra space is the stack of waiting calls, one per level: O(h), which is O(log n) for a bushy tree and O(n) for one long chain.</p>
+
+  <h2>Traps</h2>
+  <table>
+    <tr><th>Trap</th><th>Fix</th></tr>
+    <tr><td>No base case, or one that's never reached (RecursionError)</td><td>Write the <code>None</code> case first, before anything else.</td></tr>
+    <tr><td>Calling yourself without using the answer, so the function returns <code>None</code></td><td>Put <code>return</code> in front, or store the result in a name.</td></tr>
+    <tr><td><code>root.left.val</code> when <code>root.left</code> is <code>None</code></td><td>Let the next call handle it: it gets <code>None</code> and hits the base case.</td></tr>
+    <tr><td>Comparing values only, so <code>[1, 2]</code> equals <code>[1, null, 2]</code></td><td>Shape matters: check the <code>None</code> cases before the values.</td></tr>
+    <tr><td>Swapping only the root's children in Invert</td><td>Every node needs the swap, so recurse into both sides.</td></tr>
+  </table>
+</main>
+</body>
+</html>

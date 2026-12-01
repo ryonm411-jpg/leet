@@ -4,7 +4,9 @@ A teaching workspace for LeetCode-style coding interviews in Python. The goal is
 
 ## Progress snapshot (2026-11-24)
 
-**Lessons done:** 1-18 (18 twice), 21-24. **Not done or not reported yet:** 19, 20, 25 (system design). **Next:** Lesson 26 (loop bounds, smallest-input predictions, cold Squares, "first True" binary search), then Lesson 25 if not done. First Bad Version cold is due about 11-26.
+**Lessons done:** 1-18 (18 twice), 21-24. **Not done or not reported yet:** 19, 20, 25 (system design). **Update 2026-12-01:** Lessons 27 and 28 are written (27 reported). New patterns are next: Lesson 29 (linked lists) and Lesson 30 (trees and recursion). Do Lesson 28 first if it isn't done.
+
+**Next (as of 11-24):** Lesson 26 (loop bounds, smallest-input predictions, cold Squares, "first True" binary search), then Lesson 25 if not done. First Bad Version cold is due about 11-26.
 
 **Patterns learned:** seen map, frequency count, two pointers, fixed and variable sliding window, running value, prefix/suffix products, stack (including a monotonic stack), binary search (exact match; boundary search in progress). Next new patterns: linked lists, trees. Started system design (Lesson 25).
 

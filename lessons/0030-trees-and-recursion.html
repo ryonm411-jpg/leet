@@ -1,0 +1,365 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Trees and Recursion</title>
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<main>
+  <p class="kicker">Lesson 30 · Interview practice · New pattern: binary trees, solved with recursion</p>
+  <h1>Trees and recursion</h1>
+  <p class="meta">About 80-95 minutes · A cold linked list retry, a short tour of recursion and trees, then three Easies and a bonus, all from the <a href="../reference/neetcode-150.html">NeetCode 150</a> · Do it on a different day from <a href="0029-linked-lists.html">Lesson 29</a> · Your win: every hand check right, and fewer than 3 runs on each problem</p>
+
+  <p class="lede">A <strong>binary tree</strong> is a linked list where each node has <em>two</em> next pointers, <code>left</code> and <code>right</code>. Trees are the most common topic in coding interviews after arrays and strings. Almost every easy tree problem has the same shape: answer the question for the left side, answer it for the right side, then combine. A function that calls itself on a smaller piece like this is called <strong>recursive</strong>, and it's the one new idea in this lesson.</p>
+
+  <h2>Warm-up: Reverse Linked List, cold</h2>
+  <div id="timer-1"></div>
+  <p class="small"><a href="https://leetcode.com/problems/reverse-linked-list/">LeetCode 206</a>, Easy. A cold retry of <a href="0029-linked-lists.html">Lesson 29</a>'s first problem: no looking back. In an interview, this one is expected to take under 5 minutes.</p>
+  <p>Reverse the list starting at <code>head</code> and return the new head, changing the <code>.next</code> links in place. <strong>Examples:</strong> <code>7</code> gives <code>7</code>. <code>1 -> 2 -> 3</code> gives <code>3 -> 2 -> 1</code>. An empty list gives an empty list.</p>
+  <div id="predict-1"></div>
+  <div id="ex-1"></div>
+
+  <h2>Recursion</h2>
+  <p>A recursive function solves a problem by calling itself on a <strong>smaller</strong> version of it. It needs two parts:</p>
+  <ul>
+    <li>A <strong>base case</strong>: an input so small the answer is obvious, returned without calling itself. For lists that's usually the empty list. For trees it's <code>None</code>.</li>
+    <li>A <strong>recursive case</strong>: call the function on a smaller piece, trust that it returns the right answer for that piece, and build this answer from it.</li>
+  </ul>
+  <p>Run this, then change the base case to <code>n == -1</code> and see what changes.</p>
+  <div id="play-1"></div>
+
+  <pre><code>def total(nums):
+    if not nums:
+        return 0
+    return nums[0] + total(nums[1:])</code></pre>
+  <div class="quiz" data-skill="recursion-basics">
+    <p class="q">What does <code>total([4, 1, 5])</code> return?</p>
+    <div class="options">
+      <button data-correct data-why="total([4, 1, 5]) is 4 + total([1, 5]), which is 1 + total([5]), which is 5 + total([]), and total([]) is 0 (the base case). Coming back up: 5, then 6, then 10.">10</button>
+      <button data-why="5 is only the last item. Each call adds its first item to the total of the rest, so all three get added.">5</button>
+      <button data-why="4 is only the first item. The + total(nums[1:]) part adds the total of the rest.">4</button>
+      <button data-why="Each call gets a list one shorter, so it reaches [] after three calls, and [] hits the base case.">RecursionError</button>
+    </div>
+  </div>
+
+  <pre><code>def length(nums):
+    return 1 + length(nums[1:])</code></pre>
+  <div class="quiz" data-skill="recursion-basics">
+    <p class="q">What does <code>length([1, 2])</code> do?</p>
+    <div class="options">
+      <button data-why="2 is the intent. But nothing ever returns without calling length again.">Returns 2</button>
+      <button data-why="Slicing never raises IndexError. [][1:] is just [].">IndexError on the slice</button>
+      <button data-correct data-why="There's no base case. length([]) calls length([][1:]), which is length([]) again, forever. Python stops it after about 1,000 calls with RecursionError: maximum recursion depth exceeded. Every recursive function needs an input it answers without calling itself.">RecursionError</button>
+      <button data-why="Nothing returns 0 here. Without a base case nothing returns at all.">Returns 0</button>
+    </div>
+  </div>
+
+  <pre><code>def has_seven(nums):
+    if not nums:
+        return False
+    if nums[0] == 7:
+        return True
+    has_seven(nums[1:])</code></pre>
+  <div class="quiz" data-skill="trace-before-run">
+    <p class="q">What does <code>has_seven([1, 7])</code> return?</p>
+    <div class="options">
+      <button data-why="The inner call has_seven([7]) does return True. But the outer call throws that away: its last line calls has_seven without return.">True</button>
+      <button data-correct data-why="The outer call reaches the last line, calls has_seven([7]), which returns True to the outer call, and the outer call ignores it and falls off the end. A function that ends without return gives None. The fix is return has_seven(nums[1:]). Forgetting this return is the most common recursion bug.">None</button>
+      <button data-why="False only comes from the base case, and the outer call never gets there. It falls off the end, which gives None.">False</button>
+      <button data-why="The list gets shorter each call, and there's a base case, so it ends.">RecursionError</button>
+    </div>
+  </div>
+
+  <h2>Trees</h2>
+  <p>LeetCode gives you this class:</p>
+  <pre><code>class TreeNode:
+    def __init__(self, val=0, left=None, right=None):
+        self.val = val
+        self.left = left     # left child, or None
+        self.right = right   # right child, or None</code></pre>
+  <p>The top node is the <strong>root</strong>, and that's what you're given. A node with no children is a <strong>leaf</strong>. Each child is the root of its own smaller tree, a <strong>subtree</strong>, which is why recursion fits so well. LeetCode writes a tree as a list, row by row from the top, left to right, with <code>null</code> where a child is missing. (You can type <code>null</code> or <code>None</code> in the hand checks.)</p>
+  <pre><code>[3, 9, 20, null, null, 15, 7]
+
+      3
+     / \
+    9   20
+       /  \
+      15   7</code></pre>
+  <p>Row 1 is <code>3</code>. Row 2 is 3's children, <code>9</code> and <code>20</code>. Row 3 is 9's two children (<code>null, null</code>), then 20's two (<code>15, 7</code>). Missing nodes don't get children slots, and trailing <code>null</code>s are dropped.</p>
+
+  <div class="quiz" data-skill="tree-basics">
+    <p class="q">In the tree above, what is <code>root.right.left.val</code>?</p>
+    <div class="options">
+      <button data-why="root.right is 20. Then .left goes to 20's left child.">20</button>
+      <button data-why="7 is 20's right child. Read the dots left to right: right, then left.">7</button>
+      <button data-correct data-why="root is 3, .right is 20, .left is 15. Each dot moves one step down.">15</button>
+      <button data-why="9 is root.left. This path goes right first.">9</button>
+    </div>
+  </div>
+
+  <div class="quiz" data-skill="tree-basics">
+    <p class="q">Which tree is <code>[1, null, 2]</code>?</p>
+    <div class="options">
+      <button data-why="That would be [1, 2]: the second slot is the left child.">1 with left child 2</button>
+      <button data-correct data-why="Slot 2 is 1's left child, null (missing). Slot 3 is 1's right child, 2. So 1 has only a right child.">1 with right child 2</button>
+      <button data-why="null is a missing child, not a node. Only 1 and 2 are nodes.">Three nodes, middle empty</button>
+      <button data-why="Every non-null value is a node. Here 1 is the root and 2 is a child.">Two separate roots</button>
+    </div>
+  </div>
+
+  <p>The tree recipe, shown with <em>adding up every value</em>: an empty tree adds up to 0. Otherwise add this node's value to the sums of its two subtrees. Run it, then try it on a different tree.</p>
+  <div id="play-2"></div>
+  <div class="callout">
+    <p><strong>The recipe for most easy tree problems:</strong> (1) What's the answer for an empty tree (<code>None</code>)? Return it. (2) Get the answer for <code>root.left</code> and for <code>root.right</code> by calling your own function. (3) Combine them with <code>root.val</code>. Trust the calls in step 2. Don't trace inside them; check one small tree by hand instead.</p>
+  </div>
+  <div class="callout">
+    <p><strong>How tests show trees here.</strong> Inputs and returned trees are written in LeetCode's row-by-row list. Your function gets a real <code>TreeNode</code> (or <code>None</code>), and a returned root shows as its list again.</p>
+  </div>
+
+  <h2>How to work each problem</h2>
+  <ol>
+    <li>Plan in English: the base case, what you ask each child for, and how you combine.</li>
+    <li>Follow the plan by hand on the small input. Draw the tree first.</li>
+    <li>Code exactly that plan. Check every recursive call has a <code>return</code> in front of it or is stored in a name.</li>
+    <li>Predict what your code returns on the smallest example, then run.</li>
+  </ol>
+
+  <h2>Problem 2: Maximum Depth of Binary Tree</h2>
+  <div id="timer-2"></div>
+  <p class="small"><a href="https://leetcode.com/problems/maximum-depth-of-binary-tree/">LeetCode 104</a>, Easy. <a href="../reference/neetcode-150.html">NeetCode 150</a>, Trees. Cued, because the recipe above is close. Statements here are written from memory, as LeetCode blocks automated reading.</p>
+  <p>Return the number of nodes on the longest path from the root down to a leaf. An empty tree has depth 0. O(n).</p>
+  <p><strong>Examples:</strong> <code>[]</code> gives <code>0</code>. <code>[3, 9, 20, null, null, 15, 7]</code> gives <code>3</code>. <code>[1, null, 2]</code> gives <code>2</code>.</p>
+  <div id="plan-2"></div>
+  <div id="predict-2"></div>
+  <div id="ex-2"></div>
+  <details data-solution="max-depth-hint">
+    <summary>Stuck for 5 minutes? Show a hint</summary>
+    <p>An empty tree has depth 0. Otherwise, the deeper of the two subtrees decides it: this node adds 1 to the bigger of the left depth and the right depth.</p>
+  </details>
+
+  <h2>Problem 3: Invert Binary Tree</h2>
+  <div id="timer-3"></div>
+  <p class="small"><a href="https://leetcode.com/problems/invert-binary-tree/">LeetCode 226</a>, Easy. <a href="../reference/neetcode-150.html">NeetCode 150</a>, Trees.</p>
+  <p>Mirror the tree: at every node, swap the left and right children. Return the root. O(n).</p>
+  <p><strong>Examples:</strong> <code>[2, 1, 3]</code> gives <code>[2, 3, 1]</code>. <code>[4, 2, 7, 1, 3, 6, 9]</code> gives <code>[4, 7, 2, 9, 6, 3, 1]</code>. <code>[]</code> gives <code>[]</code>.</p>
+  <div id="plan-3"></div>
+  <div id="predict-3"></div>
+  <div id="ex-3"></div>
+  <details data-solution="invert-tree-hint">
+    <summary>Stuck for 5 minutes? Show a hint</summary>
+    <p>If the root is <code>None</code>, return <code>None</code>. Otherwise swap <code>root.left</code> and <code>root.right</code> (Python can swap in one line: <code>a, b = b, a</code>), then invert each subtree with your own function, and return <code>root</code>. Swapping only the root's children isn't enough: every node below needs it too.</p>
+  </details>
+
+  <h2>Problem 4: Same Tree</h2>
+  <div id="timer-4"></div>
+  <p class="small"><a href="https://leetcode.com/problems/same-tree/">LeetCode 100</a>, Easy. <a href="../reference/neetcode-150.html">NeetCode 150</a>, Trees.</p>
+  <p>Given two roots <code>p</code> and <code>q</code>, return <code>True</code> if the trees have the same shape and the same value at every node. O(n).</p>
+  <p><strong>Examples:</strong> <code>[1]</code> and <code>[1]</code> give <code>True</code>. <code>[1, 2, 3]</code> and <code>[1, 2, 3]</code> give <code>True</code>. <code>[1, 2]</code> and <code>[1, null, 2]</code> give <code>False</code>. <code>[1, 2, 1]</code> and <code>[1, 1, 2]</code> give <code>False</code>.</p>
+  <div id="plan-4"></div>
+  <div id="predict-4"></div>
+  <div id="ex-4"></div>
+  <details data-solution="same-tree-hint">
+    <summary>Stuck for 6 minutes? Show a hint</summary>
+    <p>Three base cases, in this order. Both <code>None</code>: the same. Exactly one <code>None</code>: different. Values differ: different. Otherwise they're the same only if the left subtrees are the same <strong>and</strong> the right subtrees are the same.</p>
+  </details>
+
+  <h2>Bonus: Subtree of Another Tree</h2>
+  <div id="timer-5"></div>
+  <p class="small"><a href="https://leetcode.com/problems/subtree-of-another-tree/">LeetCode 572</a>, Easy on NeetCode's list (LeetCode's own label may differ). <a href="../reference/neetcode-150.html">NeetCode 150</a>, Trees.</p>
+  <p>Return <code>True</code> if <code>sub_root</code> appears inside <code>root</code>: some node of <code>root</code>, together with <strong>everything below it</strong>, is the same tree as <code>sub_root</code>. A tree counts as a subtree of itself. O(n × m) is fine.</p>
+  <p><strong>Examples:</strong> <code>[1]</code> and <code>[1]</code> give <code>True</code>. <code>[3, 4, 5, 1, 2]</code> and <code>[4, 1, 2]</code> give <code>True</code>. <code>[3, 4, 5, 1, 2, null, null, null, null, 0]</code> and <code>[4, 1, 2]</code> give <code>False</code>, because the 2 in the big tree has a child 0.</p>
+  <div id="plan-5"></div>
+  <div id="predict-5"></div>
+  <div id="ex-5"></div>
+  <details data-solution="subtree-hint">
+    <summary>Stuck for 8 minutes? Show a hint</summary>
+    <p>Reuse Problem 4: paste your same-tree function above this one. If <code>root</code> is <code>None</code>, return <code>False</code>. If the tree at <code>root</code> is the same as <code>sub_root</code>, return <code>True</code>. Otherwise it's a subtree if it's inside the left subtree <strong>or</strong> inside the right subtree.</p>
+  </details>
+
+  <h2>After the set</h2>
+  <p>Watch NeetCode's videos for 104, 226, 100 and 572 (linked in the <a href="../reference/neetcode-150.html">tracker</a>), then submit on LeetCode. Then read the <a href="../reference/tree-cheatsheet.html">tree cheat sheet</a>. Complexity: each of these visits every node once, so O(n) time. The extra space is the recursion itself, one waiting call per level, so O(h) where h is the height: O(log n) for a bushy tree, O(n) for a tree that's one long chain. <strong>Source:</strong> the <a href="https://www.techinterviewhandbook.org/algorithms/tree/">Tech Interview Handbook's tree page</a> and its <a href="https://www.techinterviewhandbook.org/algorithms/recursion/">recursion page</a>, which says to always define the base case first.</p>
+  <p>Previous: <a href="0029-linked-lists.html">Lesson 29</a>. Lesson 25 (<a href="0025-system-design-first-steps.html">system design</a>) is still there for a break from code.</p>
+
+  <h2>Your results</h2>
+  <p>Paste this into the chat. Your written plans appear in it.</p>
+  <div id="results"></div>
+
+  <p class="next"><strong>Ask me anything.</strong> If recursion feels like magic, say so. I'll walk through one call at a time with you.</p>
+</main>
+
+<script src="../assets/quiz.js"></script>
+<script src="../assets/timer.js"></script>
+<script src="../assets/python-playground.js"></script>
+<script src="../assets/structures.js"></script>
+<script src="../assets/python-exercise.js"></script>
+<script src="../assets/plan.js"></script>
+<script src="../assets/predict.js"></script>
+<script src="../assets/progress.js"></script>
+<script>
+  mountPlayground(document.getElementById("play-1"), {
+    code: [
+      "def count_down(n):",
+      "    if n == 0:              # base case: answer without calling yourself",
+      "        print(\"liftoff\")",
+      "        return",
+      "    print(n)",
+      "    count_down(n - 1)       # recursive case: a smaller n",
+      "",
+      "count_down(3)",
+    ].join("\n"),
+  });
+  mountPlayground(document.getElementById("play-2"), {
+    code: [
+      "class TreeNode:",
+      "    def __init__(self, val=0, left=None, right=None):",
+      "        self.val = val",
+      "        self.left = left",
+      "        self.right = right",
+      "",
+      "def tree_sum(root):",
+      "    if root is None:                 # (1) empty tree",
+      "        return 0",
+      "    left = tree_sum(root.left)       # (2) ask each side",
+      "    right = tree_sum(root.right)",
+      "    return root.val + left + right   # (3) combine",
+      "",
+      "#      3",
+      "#     / \\",
+      "#    9   20",
+      "#       /  \\",
+      "#      15   7",
+      "root = TreeNode(3, TreeNode(9), TreeNode(20, TreeNode(15), TreeNode(7)))",
+      "print(tree_sum(root))",
+      "print(tree_sum(None))",
+    ].join("\n"),
+  });
+
+  // Plans and predictions must be mounted before mountResults, so the results panel lists them.
+  // Each hand check uses an input whose answer is NOT on the page, and that a wrong plan gets wrong.
+  mountPlan(2, {
+    prompts: ["What do you return for an empty tree (None)?", "What do you ask the left and right subtrees for?", "How do you combine their answers at this node?"],
+    input: "[1, 2, 3, 4, null, null, null, 5]", expected: 4,
+    ask: "Draw the tree first. What depth does your plan give?",
+  });
+  mountPlan(3, {
+    prompts: ["What do you return for an empty tree?", "What do you change at one node?", "How do the nodes below get changed too, and what do you return?"],
+    input: "[5, 3, null, 1]", expected: "5, null, 3, null, 1",
+    ask: "Draw it, invert it with your plan, and type the result as a LeetCode list.",
+  });
+  mountPlan(4, {
+    prompts: ["Which cases with None do you check, and what does each return?", "What else makes two nodes different?", "How do you combine the answers for the subtrees?"],
+    input: "p = [2, 1, 3], q = [2, 1, 3, 5]", expected: "False",
+    ask: "What does your plan return?",
+  });
+  mountPlan(5, {
+    prompts: ["What do you return when root is None?", "What do you check at each node of root?", "If it doesn't match here, where do you look next, and how do you combine?"],
+    input: "root = [5, 2, 2, null, null, 2, 1], sub_root = [2, 1]", expected: "False",
+    ask: "Draw both trees. What does your plan return?",
+  });
+  mountPredict(1, { skill: "implement-reverse-list", example: "7", expected: [7] });
+  mountPredict(2, { skill: "implement-max-depth", example: "[]", expected: 0 });
+  mountPredict(3, { skill: "implement-invert-tree", example: "[2, 1, 3]", expected: [2, 3, 1] });
+  mountPredict(4, { skill: "implement-same-tree", example: "[1] and [1]", expected: true });
+  mountPredict(5, { skill: "implement-subtree", example: "[1] and [1]", expected: true });
+  mountResults(document.getElementById("results"), { lesson: "Lesson 30: Trees and recursion" });
+  [[1, 10], [2, 15], [3, 15], [4, 15], [5, 20]].forEach(([n, m]) =>
+    mountTimer(document.getElementById("timer-" + n), { label: n === 1 ? "warm-up" : "problem " + n, minutes: m }));
+
+  const range = (a, b) => Array.from({ length: b - a }, (_, i) => a + i);
+  const listStarter = (sig) => "# class ListNode:\n#     def __init__(self, val=0, next=None):\n#         self.val = val\n#         self.next = next\n\ndef " + sig + ":\n    ";
+  const treeStarter = (sig) => "# class TreeNode:\n#     def __init__(self, val=0, left=None, right=None):\n#         self.val = val\n#         self.left = left\n#         self.right = right\n\ndef " + sig + ":\n    ";
+  // A tree that is one long chain to the left: [1, 2, null, 3, null, ...]
+  const leftChain = (n) => [1].concat(...range(2, n + 1).map((k) => [k, null]));
+  // A full tree with 2^levels - 1 nodes, values 1, 2, 3, ... row by row.
+  const full = (levels) => range(1, 2 ** levels);
+
+  const long = range(1, 401);
+  mountExercise(document.getElementById("ex-1"), {
+    starter: listStarter("reverse_list(head)"),
+    skill: "implement-reverse-list",
+    fn: "reverse_list",
+    prelude: LIST_PRELUDE,
+    call: "_list_in_list_out",
+    cases: [
+      { label: "7", args: [[7]], expected: [7] },
+      { label: "1 -> 2 -> 3", args: [[1, 2, 3]], expected: [3, 2, 1] },
+      { label: "empty list", args: [[]], expected: [] },
+      { label: "two nodes, 4 -> 9", args: [[4, 9]], expected: [9, 4], hidden: true },
+      { label: "400 nodes", args: [long], expected: [...long].reverse(), hidden: true },
+    ],
+  });
+
+  mountExercise(document.getElementById("ex-2"), {
+    starter: treeStarter("max_depth(root)"),
+    skill: "implement-max-depth",
+    fn: "max_depth",
+    prelude: TREE_PRELUDE,
+    call: "_tree_in",
+    cases: [
+      { label: "[]", args: [[]], expected: 0 },
+      { label: "[3, 9, 20, null, null, 15, 7]", args: [[3, 9, 20, null, null, 15, 7]], expected: 3 },
+      { label: "[1, null, 2]", args: [[1, null, 2]], expected: 2 },
+      { label: "one node, [1]", args: [[1]], expected: 1, hidden: true },
+      { label: "deepest on the left, [1, 2, 3, 4]", args: [[1, 2, 3, 4]], expected: 3, hidden: true },
+      { label: "a chain of 200 nodes", args: [leftChain(200)], expected: 200, hidden: true },
+      { label: "full tree, 12 rows, 4,095 nodes", args: [full(12)], expected: 12, maxMs: 200, hidden: true },
+    ],
+  });
+
+  mountExercise(document.getElementById("ex-3"), {
+    starter: treeStarter("invert_tree(root)"),
+    skill: "implement-invert-tree",
+    fn: "invert_tree",
+    prelude: TREE_PRELUDE,
+    call: "_tree_in_tree_out",
+    cases: [
+      { label: "[2, 1, 3]", args: [[2, 1, 3]], expected: [2, 3, 1] },
+      { label: "[4, 2, 7, 1, 3, 6, 9]", args: [[4, 2, 7, 1, 3, 6, 9]], expected: [4, 7, 2, 9, 6, 3, 1] },
+      { label: "[]", args: [[]], expected: [] },
+      { label: "one node, [1]", args: [[1]], expected: [1], hidden: true },
+      { label: "left side only, [1, 2, null, 3]", args: [[1, 2, null, 3]], expected: [1, null, 2, null, 3], hidden: true },
+      { label: "uneven, [1, 2, 3, null, 4]", args: [[1, 2, 3, null, 4]], expected: [1, 3, 2, null, null, 4], hidden: true },
+    ],
+  });
+
+  mountExercise(document.getElementById("ex-4"), {
+    starter: treeStarter("is_same_tree(p, q)"),
+    skill: "implement-same-tree",
+    fn: "is_same_tree",
+    prelude: TREE_PRELUDE,
+    call: "_two_trees_in",
+    cases: [
+      { label: "[1] and [1]", args: [[1], [1]], expected: true },
+      { label: "[1, 2, 3] and [1, 2, 3]", args: [[1, 2, 3], [1, 2, 3]], expected: true },
+      { label: "[1, 2] and [1, null, 2]", args: [[1, 2], [1, null, 2]], expected: false },
+      { label: "[1, 2, 1] and [1, 1, 2]", args: [[1, 2, 1], [1, 1, 2]], expected: false },
+      { label: "both empty", args: [[], []], expected: true, hidden: true },
+      { label: "one empty, [] and [0]", args: [[], [0]], expected: false, hidden: true },
+      { label: "differs only at a deep leaf", args: [[1, 2, 3, 4, 5, 6, 7], [1, 2, 3, 4, 5, 6, 8]], expected: false, hidden: true },
+      { label: "two equal full trees, 4,095 nodes", args: [full(12), full(12)], expected: true, maxMs: 200, hidden: true },
+    ],
+  });
+
+  const bigFull = full(11); // 2,047 nodes, so its last value is a leaf
+  mountExercise(document.getElementById("ex-5"), {
+    starter: treeStarter("is_subtree(root, sub_root)"),
+    skill: "implement-subtree",
+    fn: "is_subtree",
+    prelude: TREE_PRELUDE,
+    call: "_two_trees_in",
+    cases: [
+      { label: "[1] and [1]", args: [[1], [1]], expected: true },
+      { label: "[3, 4, 5, 1, 2] and [4, 1, 2]", args: [[3, 4, 5, 1, 2], [4, 1, 2]], expected: true },
+      { label: "[3, 4, 5, 1, 2, null, null, null, null, 0] and [4, 1, 2]", args: [[3, 4, 5, 1, 2, null, null, null, null, 0], [4, 1, 2]], expected: false },
+      { label: "match is a leaf deep on the right, [1, 2, 3, null, null, 4, 5] and [5]", args: [[1, 2, 3, null, null, 4, 5], [5]], expected: true, hidden: true },
+      { label: "same values, different shape, [1, 2] and [1, null, 2]", args: [[1, 2], [1, null, 2]], expected: false, hidden: true },
+      { label: "matching top but extra nodes below, [1, 1] and [1]", args: [[1, 1], [1]], expected: true, hidden: true },
+      { label: "2,047 nodes, sub_root is the last leaf", args: [bigFull, [bigFull.length]], expected: true, maxMs: 500, hidden: true },
+      { label: "2,047 nodes, sub_root not there", args: [bigFull, [5000]], expected: false, maxMs: 500, hidden: true },
+    ],
+  });
+</script>
+</body>
+</html>

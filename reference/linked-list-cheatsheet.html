@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Linked List Cheatsheet</title>
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<main>
+  <p class="kicker">Reference</p>
+  <h1>Linked list cheatsheet</h1>
+  <p class="meta">Learned in <a href="../lessons/0029-linked-lists.html">Lesson 29</a> · Read it after the lesson, not during · Source: <a href="https://www.techinterviewhandbook.org/algorithms/linked-list/">Tech Interview Handbook, Linked List</a></p>
+
+  <h2>The node</h2>
+  <pre><code>class ListNode:
+    def __init__(self, val=0, next=None):
+        self.val = val
+        self.next = next</code></pre>
+  <p>You get the <code>head</code>. The last node's <code>next</code> is <code>None</code>. An empty list is <code>head = None</code>. There are no indexes: reaching the k-th node takes k steps.</p>
+
+  <h2>Moves (all O(1))</h2>
+  <table>
+    <tr><th>Do this</th><th>Write this</th></tr>
+    <tr><td>Walk every node</td><td><code>node = head</code> then <code>while node: ...; node = node.next</code></td></tr>
+    <tr><td>Stop on the last node</td><td><code>while node.next:</code> (crashes if <code>node</code> is <code>None</code>)</td></tr>
+    <tr><td>Skip (delete) the node after <code>prev</code></td><td><code>prev.next = prev.next.next</code></td></tr>
+    <tr><td>Insert <code>new</code> after <code>prev</code></td><td><code>new.next = prev.next</code>, then <code>prev.next = new</code> (in that order)</td></tr>
+    <tr><td>Fake node in front, so the head is never a special case</td><td><code>dummy = ListNode(0, head)</code> ... <code>return dummy.next</code></td></tr>
+  </table>
+
+  <h2>Template: reverse in place</h2>
+  <pre><code>def reverse_list(head):
+    prev, curr = None, head
+    while curr:
+        nxt = curr.next      # save before overwriting
+        curr.next = prev     # turn this arrow around
+        prev = curr          # step both on
+        curr = nxt
+    return prev              # curr is None, prev is the old last node</code></pre>
+
+  <h2>Template: build an answer with a dummy</h2>
+  <pre><code>def merge_two_lists(a, b):
+    dummy = ListNode()
+    tail = dummy
+    while a and b:
+        if a.val &lt;= b.val:
+            tail.next = a
+            a = a.next
+        else:
+            tail.next = b
+            b = b.next
+        tail = tail.next
+    tail.next = a or b       # whatever is left, already sorted
+    return dummy.next</code></pre>
+
+  <h2>Template: two pointers on a list</h2>
+  <pre><code># fast moves 2, slow moves 1. A loop makes them meet. (141)
+slow = fast = head
+while fast and fast.next:
+    slow = slow.next
+    fast = fast.next.next
+    if slow is fast:
+        return True
+return False
+# Without a loop, slow ends at the middle node when fast runs out.</code></pre>
+  <p>For "n-th from the end" (19): move <code>fast</code> n steps first, then move both until <code>fast.next</code> is <code>None</code>.</p>
+
+  <h2>Traps</h2>
+  <table>
+    <tr><th>Trap</th><th>Fix</th></tr>
+    <tr><td>Overwriting <code>curr.next</code> before saving it loses the rest of the list</td><td>Save <code>nxt = curr.next</code> first.</td></tr>
+    <tr><td><code>node.next</code> or <code>node.val</code> when <code>node</code> is <code>None</code> (AttributeError)</td><td>Guard with <code>while node</code> or <code>while fast and fast.next</code>.</td></tr>
+    <tr><td>Storing <code>node.val</code> in a set to find a loop</td><td>Store the node: two nodes can hold the same value.</td></tr>
+    <tr><td>Removing or adding at the head needs special code</td><td>Use a dummy node in front and return <code>dummy.next</code>.</td></tr>
+    <tr><td>Returning the old <code>head</code> after reversing</td><td>The old head is now the last node. Return <code>prev</code>.</td></tr>
+  </table>
+</main>
+</body>
+</html>

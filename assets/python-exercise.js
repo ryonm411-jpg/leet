@@ -1,6 +1,9 @@
 // In-browser Python exercise. Runs code in a worker so a slow or endless loop
 // cannot freeze the page.
-// mountExercise(element, { skill, starter, fn, sortResult, cases: [{ label, args, expected, maxMs, hidden }], onPass })
+// mountExercise(element, { skill, starter, fn, sortResult, prelude, call, cases: [{ label, args, expected, maxMs, hidden }], onPass })
+// prelude: Python run before the learner's code (e.g. LIST_PRELUDE from structures.js defines ListNode).
+// call: name of a prelude function called as call(fn, *args) instead of fn(*args), to build nodes from JSON
+// and turn returned nodes back into plain values.
 // A case with hidden: true shows only "Hidden test N" and pass or fail, like an online assessment.
 // Its label still goes into the results panel, so the teacher can see which case failed.
 const PYODIDE_BASE = "https://cdn.jsdelivr.net/pyodide/v0.26.4/full/";
@@ -14,19 +17,22 @@ def run_exercise(code, job_json):
     job = json.loads(job_json)
     namespace = {}
     try:
+        if job.get("prelude"):
+            exec(job["prelude"], namespace)
         exec(code, namespace)
     except Exception:
         return json.dumps({"error": traceback.format_exc(limit=0)})
     fn = namespace.get(job["fn"])
     if not callable(fn):
         return json.dumps({"error": "Define a function named " + job["fn"] + "."})
+    call = namespace.get(job["call"]) if job.get("call") else None
     results = []
     for case in job["cases"]:
         args = json.loads(json.dumps(case["args"]))
         entry = {"label": case["label"], "expected": case["expected"]}
         start = time.perf_counter()
         try:
-            got = fn(*args)
+            got = call(fn, *args) if call else fn(*args)
             entry["ms"] = (time.perf_counter() - start) * 1000
             if job.get("sortResult") and isinstance(got, (list, tuple)):
                 got = sorted(got)
@@ -114,7 +120,7 @@ function mountExercise(root, config) {
     }, RUN_TIMEOUT_MS);
     worker.postMessage({
       code: editor.value,
-      job: { fn: config.fn, sortResult: config.sortResult, cases: config.cases },
+      job: { fn: config.fn, sortResult: config.sortResult, prelude: config.prelude, call: config.call, cases: config.cases },
     });
   }
 
