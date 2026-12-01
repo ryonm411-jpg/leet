@@ -1,0 +1,313 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>One Template, Mixed Set</title>
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<main>
+  <p class="kicker">Lesson 27 · Interview practice · One binary search template, then a mixed set with no pattern named</p>
+  <h1>One template, mixed set</h1>
+  <p class="meta">About 75-90 minutes · Warm-ups, a cold retry, three mixed problems and a bonus · Your win: no NameError on any first run, and 3 of 4 pattern picks right</p>
+
+  <p class="lede">Lesson 26 fixed your bounds. Every <code>range</code> and <code>while</code> was right. Two things are left. First, your Search Range final was a clean binary search template, but Next Letter mixed two templates and looped forever. So this lesson gives you <strong>one</strong> template for every "find the boundary" search: yours. Second, both failed first runs were NameErrors on names from another problem. So a new step goes into your prediction: <strong>circle every name. Was it assigned in <em>this</em> function?</strong></p>
+
+  <h2>Warm-up 1: your own template</h2>
+  <p>This is your Search Range idea, written once for any "first index where a test is True" question:</p>
+  <pre><code>lo, hi = 0, len(nums) - 1
+answer = len(nums)              # "none found", if every test is False
+while lo &lt;= hi:
+    mid = (lo + hi) // 2
+    if test(nums[mid]):         # True here, so mid might be the answer
+        answer = mid            # record it...
+        hi = mid - 1            # ...and keep looking further left
+    else:
+        lo = mid + 1
+return answer</code></pre>
+  <p>Same loop as exact match: <code>lo &lt;= hi</code>, and always move past <code>mid</code>. The only new part is <strong>record, then keep going</strong>. You never write <code>hi = mid</code> with this template.</p>
+
+  <div class="recall" data-skill="implement-binary-search" data-prompt="Using the template, <code>nums[mid]</code> passes the test. Type the two lines that follow, separated by <code>;</code>" data-answers="answer = mid; hi = mid - 1 || answer = mid;hi = mid - 1 || answer = mid; hi = mid-1 || answer=mid; hi=mid-1" data-why="Record mid, because it might be the first True. Then look left of it for an earlier one."></div>
+
+  <pre><code>def first_big(nums, limit):
+    lo, hi = 0, len(nums) - 1
+    answer = -1
+    while lo &lt;= hi:
+        mid = (lo + hi) // 2
+        if nums[mid] &gt; limit:
+            answer = mid
+            hi = mid
+        else:
+            lo = mid + 1
+    return answer</code></pre>
+  <div class="quiz" data-skill="implement-binary-search">
+    <p class="q">What does <code>first_big([9], 5)</code> do?</p>
+    <div class="options">
+      <button data-correct data-why="lo = hi = mid = 0. 9 &gt; 5, so hi = mid = 0. Nothing changed, so lo &lt;= hi stays True and it loops forever. That's your Next Letter timeout. With lo &lt;= hi, always move past mid: hi = mid - 1.">It loops forever</button>
+      <button data-why="0 is the right answer, and it's recorded on the first pass. But hi = mid leaves hi at 0, so lo &lt;= hi never turns False and the return is never reached.">Returns index 0</button>
+      <button data-why="It never reaches return. hi = mid doesn't shrink the range when lo == hi, so it loops forever.">Returns minus one</button>
+      <button data-why="mid is always 0 here, and nums[0] exists. No IndexError, just a loop that never ends.">It raises IndexError</button>
+    </div>
+  </div>
+
+  <h2>Warm-up 2: is every name assigned here?</h2>
+  <p>Your Lesson 26 Next Letter first attempt started like this:</p>
+  <pre><code>def next_greatest_letter(letters, target):
+    lo = 0
+    hi = len(nums) - 1
+    ...</code></pre>
+  <div class="quiz" data-skill="python-builtins-recall">
+    <p class="q">What happens on the first run?</p>
+    <div class="options">
+      <button data-correct data-why="nums was the parameter in the last problem, not this one. Python only knows the names assigned in this function, plus its parameters. So it stops at line 3 with NameError. Your prediction step now asks you to circle every name.">NameError on line three</button>
+      <button data-why="Python never guesses that nums means letters. A name that was never assigned here is a NameError.">Uses letters by guessing</button>
+      <button data-why="len() is fine. The problem is that nums doesn't exist in this function, so it's a NameError.">TypeError on line three</button>
+      <button data-why="It doesn't get that far. Line 3 reads nums, which was never assigned in this function.">Returns the first letter</button>
+    </div>
+  </div>
+
+  <pre><code>def count_pairs(words):
+    dict = {}
+    for w in words:
+        dict[w] = dict.get(w, 0) + 1
+    lookup = dict(zip(words, words))
+    return len(lookup)</code></pre>
+  <div class="quiz" data-skill="python-shadow-builtins">
+    <p class="q">What does <code>count_pairs(["a", "b"])</code> do?</p>
+    <div class="options">
+      <button data-correct data-why="Line 2 makes the name dict mean your dictionary, so the built-in dict() is hidden. Calling dict(...) then calls a dictionary. TypeError: 'dict' object is not callable. You've named a dict 'dict' in Lessons 21 and 23. Name it for what it holds: counts, seen, closer.">TypeError, dict not callable</button>
+      <button data-why="It never gets there. Line 5 calls dict(...), but dict now names your dictionary, not the built-in.">Returns two after zipping</button>
+      <button data-why="dict is assigned on line 2, so it isn't a NameError. The problem is that it's now a dictionary, and you can't call a dictionary.">NameError, dict not defined</button>
+      <button data-why="The counting loop is fine. Line 5 is where it fails: it calls your dictionary as a function.">KeyError inside the loop</button>
+    </div>
+  </div>
+
+  <h2>How to work each problem</h2>
+  <ol>
+    <li>Pick the pattern and say the plan out loud in one or two sentences.</li>
+    <li>Write the code. After each <code>range</code> or <code>while</code>, say its first and last value.</li>
+    <li><strong>New:</strong> read the code once just for names. Circle each one. Is it a parameter, or assigned above in <em>this</em> function, with the same spelling?</li>
+    <li>In the prediction box, type what your code returns on the smallest example. Trace it as typed. Then run.</li>
+  </ol>
+
+  <h2>Problem 1: First Bad Version, cold</h2>
+  <div id="timer-1"></div>
+  <p class="small"><a href="https://leetcode.com/problems/first-bad-version/">LeetCode 278</a>, Easy. Spaced retry. In <a href="0024-bug-hunt-and-boundaries.html">Lesson 24</a> you needed the hint. Use the template above. The template was on this page, so a pass here is cued, but a clean one still counts for the habit.</p>
+  <p>Versions are numbered <code>1</code> to <code>n</code>. From some version onward, every version is bad. Return the first bad one. You can only call <code>is_bad(v)</code>, and should call it as few times as you can: O(log n).</p>
+  <p><strong>Examples:</strong> <code>n = 1, first bad 1</code> gives <code>1</code>. <code>n = 5, first bad 4</code> gives <code>4</code>.</p>
+  <div id="predict-1"></div>
+  <div id="ex-1"></div>
+  <details data-solution="fbv-hint-2">
+    <summary>Stuck for 6 minutes? Show a hint</summary>
+    <p>Here the "list" is the numbers 1 to n, so <code>lo, hi = 1, n</code>, and the test is <code>is_bad(mid)</code>. The rest is the template. What should <code>answer</code> start as, given that version n is always bad?</p>
+  </details>
+
+  <h2>Mixed set: no pattern named</h2>
+  <p>From here on, the problems don't say which pattern they use. Pick one before you code. Your picks are scored.</p>
+
+  <h2>Problem 2: Maximum Average Subarray I</h2>
+  <div id="timer-2"></div>
+  <p class="small"><a href="https://leetcode.com/problems/maximum-average-subarray-i/">LeetCode 643</a>, Easy. New. Statement written from memory, as LeetCode blocks automated reading.</p>
+  <p>Given <code>nums</code> and <code>k</code> (with <code>1 &lt;= k &lt;= len(nums)</code>), find the <strong>contiguous</strong> run of exactly <code>k</code> numbers with the biggest average, and return that average. O(n).</p>
+  <p><strong>Examples:</strong> <code>[1, 2], 2</code> gives <code>1.5</code>. <code>[1, 12, -5, -6, 50, 3], 4</code> gives <code>12.75</code>, from <code>12, -5, -6, 50</code>. <code>[5], 1</code> gives <code>5.0</code>.</p>
+  <div class="quiz" data-skill="pattern-recognition">
+    <p class="q">Which pattern fits?</p>
+    <div class="options">
+      <button data-correct data-why="Every run has the same length k, and the next run is the last one with one number added and one taken off. That's a fixed-size window. Build the first sum, then slide: add nums[i], take away nums[i - k].">Sliding window</button>
+      <button data-why="The input isn't sorted, and nothing gets cut in half. The runs overlap by k - 1 numbers, so update one sum as you slide.">Binary search</button>
+      <button data-why="Two pointers from both ends works on sorted pairs. Here every run is exactly k long, so it's a window that slides.">Two pointers</button>
+      <button data-why="Counting how often each number appears says nothing about which k in a row add up to the most.">Frequency count</button>
+    </div>
+  </div>
+  <div id="predict-2"></div>
+  <div id="ex-2"></div>
+  <details data-solution="max-average-hint">
+    <summary>Stuck for 6 minutes? Show a hint</summary>
+    <p><code>window = sum(nums[:k])</code> once, and <code>best = window</code>. Then for <code>i</code> from <code>k</code> to the last index, add <code>nums[i]</code> and take away <code>nums[i - k]</code>, keeping the biggest. Divide by <code>k</code> once, at the end. Don't name anything <code>sum</code> or <code>max</code>.</p>
+  </details>
+
+  <h2>Problem 3: Evaluate Reverse Polish Notation</h2>
+  <div id="timer-3"></div>
+  <p class="small"><a href="https://leetcode.com/problems/evaluate-reverse-polish-notation/">LeetCode 150</a>, Medium. New. <a href="../reference/neetcode-150.html">NeetCode 150</a>, Stack. Statement written from memory, as LeetCode blocks automated reading.</p>
+  <p><code>tokens</code> is a list of strings. Each one is a whole number (such as <code>"4"</code> or <code>"-11"</code>) or one of <code>"+"</code>, <code>"-"</code>, <code>"*"</code>, <code>"/"</code>. An operator applies to the <strong>two numbers just before it</strong>, and its result takes their place. So <code>["2", "1", "+", "3", "*"]</code> means <code>(2 + 1) * 3</code>. Return the final number. The input is always valid.</p>
+  <p>Division <strong>drops the decimals toward zero</strong>: <code>7 / -2</code> gives <code>-3</code>, not <code>-4</code>.</p>
+  <p><strong>Examples:</strong> <code>["3"]</code> gives <code>3</code>. <code>["2", "1", "+", "3", "*"]</code> gives <code>9</code>. <code>["4", "13", "5", "/", "+"]</code> gives <code>6</code>, which is <code>4 + 13 / 5</code>.</p>
+  <div class="quiz" data-skill="pattern-recognition">
+    <p class="q">Which pattern fits?</p>
+    <div class="options">
+      <button data-correct data-why="Each operator uses the two most recent numbers and replaces them with one. Most recent first: that's last in, first out. Push numbers. On an operator, pop two, push the result.">Stack of values</button>
+      <button data-why="A window keeps a contiguous run of the input. Here an operator uses the last two results, which may come from far back. That's a stack.">Sliding window</button>
+      <button data-why="Nothing is sorted or searched. Each operator only needs the two most recent numbers, so a stack fits.">Binary search</button>
+      <button data-why="How often each token appears doesn't matter. The order matters: each operator uses the most recent two. That's a stack.">Frequency count</button>
+    </div>
+  </div>
+  <div class="quiz" data-skill="python-builtins-recall">
+    <p class="q">You pop <code>b</code>, then pop <code>a</code>, for the token <code>"/"</code>. With <code>a = 7</code> and <code>b = -2</code>, which line gives the required <code>-3</code>?</p>
+    <div class="options">
+      <button data-correct data-why="7 / -2 is -3.5, and int() drops the decimals toward zero, giving -3. That's what the problem asks for.">int(a / b)</button>
+      <button data-why="// rounds down, toward minus infinity, so 7 // -2 is -4. The problem wants toward zero, -3. Use int(a / b).">a // b</button>
+      <button data-why="That's b / a, the wrong way round, and a float. The second pop is the left side: a / b.">int(b / a)</button>
+      <button data-why="% gives the remainder, not the quotient. 7 % -2 is -1 in Python.">a % b</button>
+    </div>
+  </div>
+  <div id="predict-3"></div>
+  <div id="ex-3"></div>
+  <details data-solution="rpn-hint">
+    <summary>Stuck for 8 minutes? Show a hint</summary>
+    <p>Check whether the token is one of the four operators first: <code>if t in ("+", "-", "*", "/")</code>. Don't test <code>t.isdigit()</code>, because <code>"-11"</code> isn't all digits. For an operator, <code>b = stack.pop()</code> then <code>a = stack.pop()</code>, so <code>a</code> is the left side. Otherwise push <code>int(t)</code>. Return <code>stack[-1]</code>.</p>
+  </details>
+
+  <h2>Problem 4: Find Minimum in Rotated Sorted Array</h2>
+  <div id="timer-4"></div>
+  <p class="small"><a href="https://leetcode.com/problems/find-minimum-in-rotated-sorted-array/">LeetCode 153</a>, Medium. New. <a href="../reference/neetcode-150.html">NeetCode 150</a>, Binary Search. Statement written from memory.</p>
+  <p>A sorted list of <strong>different</strong> numbers was rotated: some items from the front were moved to the back, in order. So <code>[0, 1, 2, 4, 5, 6, 7]</code> might now be <code>[4, 5, 6, 7, 0, 1, 2]</code>. It may also not be rotated at all. Return the smallest number. O(log n).</p>
+  <p><strong>Examples:</strong> <code>[1]</code> gives <code>1</code>. <code>[3, 4, 5, 1, 2]</code> gives <code>1</code>. <code>[4, 5, 6, 7, 0, 1, 2]</code> gives <code>0</code>. <code>[11, 13, 15, 17]</code> gives <code>11</code>.</p>
+  <div class="quiz" data-skill="pattern-recognition">
+    <p class="q">Which pattern fits?</p>
+    <div class="options">
+      <button data-correct data-why="Ask at each i: &quot;is nums[i] &lt;= the last number?&quot; In [4, 5, 6, 7, 0, 1, 2] the answers are F, F, F, F, T, T, T. The minimum is the first True, and the template finds it in O(log n), even though the whole list isn't sorted.">Binary search</button>
+      <button data-why="Walking in from both ends could find it, but it checks up to n numbers. The question asks for O(log n), which means halving.">Two pointers</button>
+      <button data-why="A window scan goes through every number, which is O(n). The question asks for O(log n).">Sliding window</button>
+      <button data-why="The numbers are all different, so counts don't help. You want where the big numbers turn into the small ones.">Frequency count</button>
+    </div>
+  </div>
+  <div id="predict-4"></div>
+  <div id="ex-4"></div>
+  <details data-solution="rotated-min-hint">
+    <summary>Stuck for 8 minutes? Show a hint</summary>
+    <p>Use the template with the test <code>nums[mid] &lt;= nums[-1]</code>. The last item always passes, so start <code>answer = len(nums) - 1</code>. At the end, return <code>nums[answer]</code>, the value, not the index.</p>
+  </details>
+
+  <h2>Bonus: Longest Repeating Character Replacement</h2>
+  <div id="timer-5"></div>
+  <p class="small"><a href="https://leetcode.com/problems/longest-repeating-character-replacement/">LeetCode 424</a>, Medium. New. <a href="../reference/neetcode-150.html">NeetCode 150</a>, Sliding Window. Statement written from memory.</p>
+  <p><code>s</code> holds only uppercase letters. You may change at most <code>k</code> letters into any other uppercase letter. Return the length of the longest run of <strong>one repeated letter</strong> you can make. O(n).</p>
+  <p><strong>Examples:</strong> <code>"A", 0</code> gives <code>1</code>. <code>"ABAB", 2</code> gives <code>4</code>, by changing both A's or both B's. <code>"AABABBA", 1</code> gives <code>4</code>, by turning <code>"AABA"</code> into <code>"AAAA"</code>.</p>
+  <div class="quiz" data-skill="pattern-recognition">
+    <p class="q">Which pattern fits?</p>
+    <div class="options">
+      <button data-correct data-why="You want the longest contiguous run where the letters that aren't the most common one number k or fewer. Grow the right edge, and shrink from the left while the run needs more than k changes. Same shape as Minimum Size Subarray, but you keep the longest.">Sliding window</button>
+      <button data-why="Nothing is sorted, and you need the longest contiguous run. That's a window that grows and shrinks.">Binary search</button>
+      <button data-why="Nothing is ever undone or matched in last-in order. You want a contiguous run, which is a window.">Stack of values</button>
+      <button data-why="You do count letters, but only inside a moving range. Counting the whole string can't tell you which run is longest. It's a window, with a count inside it.">Frequency count</button>
+    </div>
+  </div>
+  <div id="predict-5"></div>
+  <div id="ex-5"></div>
+  <details data-solution="char-replace-hint">
+    <summary>Stuck for 10 minutes? Show a hint</summary>
+    <p>Keep <code>counts</code> (a dict) of the letters in the window <code>left..right</code>, and <code>top</code>, the biggest count seen. The window needs <code>(right - left + 1) - top</code> changes. While that's more than <code>k</code>, take <code>s[left]</code> out of <code>counts</code> and move <code>left</code> on. Then record <code>right - left + 1</code>. (It's fine that <code>top</code> never goes down. NeetCode's video explains why.)</p>
+  </details>
+
+  <h2>After the set</h2>
+  <p>Say Problem 4 out loud as if to an interviewer: why binary search works when the list isn't fully sorted, and what <code>answer</code> holds when the loop ends. Then submit the problems on LeetCode. After each one, watch NeetCode's video for it (linked from the <a href="../reference/neetcode-150.html">NeetCode 150 tracker</a>) and compare its approach to yours. Cheat sheets: <a href="../reference/binary-search-cheatsheet.html">binary search</a> (now with the template), <a href="../reference/sliding-window-cheatsheet.html">sliding window</a>, <a href="../reference/stack-cheatsheet.html">stacks</a>, <a href="../reference/python-rules.html">Python rules</a>. <strong>Primary source:</strong> the <a href="https://www.techinterviewhandbook.org/coding-interview-techniques/">Tech Interview Handbook's coding interview techniques</a>. Reread the part on picking an approach before you code.</p>
+  <p>Previous: <a href="0026-first-and-last-value.html">Lesson 26</a>. Lesson 25 (<a href="0025-system-design-first-steps.html">system design</a>) is still waiting, if you'd like a break from code.</p>
+
+  <h2>Your results</h2>
+  <p>Paste this into the chat.</p>
+  <div id="results"></div>
+
+  <p class="next"><strong>Ask me anything.</strong> If you can't decide between two patterns, tell me which two and why, and I'll ask you the question that splits them.</p>
+</main>
+
+<script src="../assets/quiz.js"></script>
+<script src="../assets/recall.js"></script>
+<script src="../assets/timer.js"></script>
+<script src="../assets/python-exercise.js"></script>
+<script src="../assets/predict.js"></script>
+<script src="../assets/progress.js"></script>
+<script>
+  // Predictions must be mounted before mountResults, so the results panel can list them.
+  mountPredict(1, { skill: "implement-first-bad-version", example: "n = 1, first bad 1", expected: 1 });
+  mountPredict(2, { skill: "implement-max-average", example: "[1, 2], 2", expected: 1.5 });
+  mountPredict(3, { skill: "implement-eval-rpn", example: "[\"3\"]", expected: 3 });
+  mountPredict(4, { skill: "implement-rotated-min", example: "[1]", expected: 1 });
+  mountPredict(5, { skill: "implement-char-replacement", example: "\"A\", 0", expected: 1 });
+  mountResults(document.getElementById("results"), { lesson: "Lesson 27: One template, mixed set" });
+  [[1, 15], [2, 15], [3, 15], [4, 20], [5, 25]].forEach(([n, m]) =>
+    mountTimer(document.getElementById("timer-" + n), { label: "problem " + n, minutes: m }));
+
+  mountExercise(document.getElementById("ex-1"), {
+    starter: "def first_bad_version(n, bad):\n    def is_bad(v):          # given: only call this, never use bad directly\n        return v >= bad\n\n    ",
+    skill: "implement-first-bad-version",
+    fn: "first_bad_version",
+    cases: [
+      { label: "n = 1, first bad 1", args: [1, 1], expected: 1 },
+      { label: "n = 5, first bad 4", args: [5, 4], expected: 4 },
+      { label: "all bad, n = 2, first bad 1", args: [2, 1], expected: 1, hidden: true },
+      { label: "only the last, n = 2, first bad 2", args: [2, 2], expected: 2, hidden: true },
+      { label: "n = 10, first bad 7", args: [10, 7], expected: 7, hidden: true },
+      { label: "huge n, first bad 1", args: [2147483647, 1], expected: 1, maxMs: 5, hidden: true },
+      { label: "huge n, only the last is bad", args: [2147483647, 2147483647], expected: 2147483647, maxMs: 5, hidden: true },
+    ],
+  });
+
+  const ones = Array(100000).fill(1);
+  mountExercise(document.getElementById("ex-2"), {
+    starter: "def find_max_average(nums, k):\n    ",
+    skill: "implement-max-average",
+    fn: "find_max_average",
+    cases: [
+      { label: "[1, 2], 2", args: [[1, 2], 2], expected: 1.5 },
+      { label: "[1, 12, -5, -6, 50, 3], 4", args: [[1, 12, -5, -6, 50, 3], 4], expected: 12.75 },
+      { label: "[5], 1", args: [[5], 1], expected: 5 },
+      { label: "all negative, [-1, -3, -2], 2", args: [[-1, -3, -2], 2], expected: -2, hidden: true },
+      { label: "best run is the last one, [4, 0, 0, 0, 9], 1", args: [[4, 0, 0, 0, 9], 1], expected: 9, hidden: true },
+      { label: "best run is the first one, [0, 4, 0, 3, 2], 1", args: [[0, 4, 0, 3, 2], 1], expected: 4, hidden: true },
+      { label: "100,000 ones, k = 50,000", args: [ones, 50000], expected: 1, maxMs: 150, hidden: true },
+    ],
+  });
+
+  mountExercise(document.getElementById("ex-3"), {
+    starter: "def eval_rpn(tokens):\n    ",
+    skill: "implement-eval-rpn",
+    fn: "eval_rpn",
+    cases: [
+      { label: "[\"3\"]", args: [["3"]], expected: 3 },
+      { label: "[\"2\", \"1\", \"+\", \"3\", \"*\"]", args: [["2", "1", "+", "3", "*"]], expected: 9 },
+      { label: "[\"4\", \"13\", \"5\", \"/\", \"+\"]", args: [["4", "13", "5", "/", "+"]], expected: 6 },
+      { label: "long case with -11", args: [["10", "6", "9", "3", "+", "-11", "*", "/", "*", "17", "+", "5", "+"]], expected: 22, hidden: true },
+      { label: "division toward zero, [\"7\", \"-2\", \"/\"]", args: [["7", "-2", "/"]], expected: -3, hidden: true },
+      { label: "subtraction order, [\"3\", \"5\", \"-\"]", args: [["3", "5", "-"]], expected: -2, hidden: true },
+      { label: "negative divided, [\"-7\", \"2\", \"/\"]", args: [["-7", "2", "/"]], expected: -3, hidden: true },
+    ],
+  });
+
+  const rotated = Array.from({ length: 50000 }, (_, i) => i + 50000)
+    .concat(Array.from({ length: 50000 }, (_, i) => i));
+  mountExercise(document.getElementById("ex-4"), {
+    starter: "def find_min(nums):\n    ",
+    skill: "implement-rotated-min",
+    fn: "find_min",
+    cases: [
+      { label: "[1]", args: [[1]], expected: 1 },
+      { label: "[3, 4, 5, 1, 2]", args: [[3, 4, 5, 1, 2]], expected: 1 },
+      { label: "[4, 5, 6, 7, 0, 1, 2]", args: [[4, 5, 6, 7, 0, 1, 2]], expected: 0 },
+      { label: "[11, 13, 15, 17]", args: [[11, 13, 15, 17]], expected: 11 },
+      { label: "two items, [2, 1]", args: [[2, 1]], expected: 1, hidden: true },
+      { label: "min second, [5, 1, 2, 3, 4]", args: [[5, 1, 2, 3, 4]], expected: 1, hidden: true },
+      { label: "min last, [2, 3, 4, 5, 1]", args: [[2, 3, 4, 5, 1]], expected: 1, hidden: true },
+      { label: "100,000 numbers", args: [rotated], expected: 0, maxMs: 10, hidden: true },
+    ],
+  });
+
+  const abab = "AB".repeat(3000);
+  mountExercise(document.getElementById("ex-5"), {
+    starter: "def character_replacement(s, k):\n    ",
+    skill: "implement-char-replacement",
+    fn: "character_replacement",
+    cases: [
+      { label: "\"A\", 0", args: ["A", 0], expected: 1 },
+      { label: "\"ABAB\", 2", args: ["ABAB", 2], expected: 4 },
+      { label: "\"AABABBA\", 1", args: ["AABABBA", 1], expected: 4 },
+      { label: "no changes, \"ABCDE\", 0", args: ["ABCDE", 0], expected: 1, hidden: true },
+      { label: "already one letter, \"AAAA\", 2", args: ["AAAA", 2], expected: 4, hidden: true },
+      { label: "run at the end, \"ABBB\", 0", args: ["ABBB", 0], expected: 3, hidden: true },
+      { label: "k bigger than s, \"ABCD\", 10", args: ["ABCD", 10], expected: 4, hidden: true },
+      { label: "6,000 letters, k = 1000", args: [abab, 1000], expected: 2001, maxMs: 150, hidden: true },
+    ],
+  });
+</script>
+</body>
+</html>

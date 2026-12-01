@@ -35,7 +35,7 @@
   Microsoft's official guide to breakpoints and inspecting variables. Use for: the repository question drill.
 - [Docs: unittest, Python docs](https://docs.python.org/3/library/unittest.html)
   The official reference for the test framework used in the practice repos. Use for: reading and writing tests.
-- [List: NeetCode 150](https://neetcode.io/practice)
+- [List: NeetCode 150](https://neetcode.io/practice): the main problem list from 2026-11-26, at the user's request. Tracked in `reference/neetcode-150.html`, built from NeetCode's own data file (https://raw.githubusercontent.com/neetcode-gh/leetcode/main/.problemSiteData.json, `neetcode150: true`, 150 entries, each with a YouTube video ID). neetcode.io itself is a JavaScript app that automated fetching can't read.
   A problem list grouped by pattern. Use for: the problem queue after the OA, as the council recommended. Attempt each problem before watching its video. Not fetched this session.
 - [Tutorial: More Control Flow Tools, Python docs](https://docs.python.org/3/tutorial/controlflow.html)
   The official tutorial sections on `if`/`elif`, `range` and defining functions, including "falling off the end of a function also returns None". Use for: the Python rules the user has missed.

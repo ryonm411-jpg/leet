@@ -1,0 +1,239 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NeetCode 150 Tracker</title>
+<link rel="stylesheet" href="../assets/style.css">
+<style>
+  table.nc { width: 100%; font-size: 0.92rem; }
+  table.nc td:first-child { font-family: var(--mono); color: var(--muted); }
+  table.nc tr.done td { background: var(--good-bg); }
+  table.nc tr.redo td, table.nc tr.set td { background: var(--surface); }
+  table.nc tr.hard td { color: var(--muted); }
+  .wrap { overflow-x: auto; }
+</style>
+</head>
+<body>
+<main>
+  <p class="kicker">Reference</p>
+  <h1>NeetCode 150 tracker</h1>
+  <p class="meta">Your main problem list from Lesson 27 on · Source: <a href="https://neetcode.io/practice">neetcode.io/practice</a>, with the list taken from NeetCode's own data file in <a href="https://github.com/neetcode-gh/leetcode">neetcode-gh/leetcode</a> (checked 2026-11-26: exactly 150 problems) · Status as of 2026-11-26</p>
+
+  <h2>How to use it</h2>
+  <ul>
+    <li><strong>Lessons draw from this list first.</strong> Other problems appear only when a weak spot needs an Easy warm-up that the 150 doesn't have, or for a cold retry.</li>
+    <li><strong>After you solve one</strong>, or after the timer runs out, watch its NeetCode video and compare the approach. Then come back to it cold 2 or 3 days later.</li>
+    <li><strong>Hard problems</strong> are greyed out. They're out of scope for now (see the mission).</li>
+    <li>Green: solved unaided. Grey band: solved with help (redo cold), or set in a lesson but not yet reported.</li>
+  </ul>
+  <p><strong>So far:</strong> 11 solved unaided, 4 to redo, 2 set in lessons (Lesson 19). Next new topics, in NeetCode's order: Linked List, then Trees.</p>
+  <div class="wrap">
+<h2>Arrays &amp; Hashing</h2>
+<table class="nc"><thead><tr><th>#</th><th>Problem</th><th>Level</th><th>Video</th><th>Status</th></tr></thead><tbody>
+<tr class="done"><td>217</td><td><a href="https://leetcode.com/problems/contains-duplicate/">Contains Duplicate</a></td><td>Easy</td><td><a href="https://www.youtube.com/watch?v=3OamzN90kPg">watch</a></td><td>Solved unaided (<a href="../lessons/0007-two-sum-sorted.html">L7</a>)</td></tr>
+<tr class="done"><td>242</td><td><a href="https://leetcode.com/problems/valid-anagram/">Valid Anagram</a></td><td>Easy</td><td><a href="https://www.youtube.com/watch?v=9UtInBqnCgA">watch</a></td><td>Solved unaided (<a href="../lessons/0003-valid-anagram.html">L3</a>)</td></tr>
+<tr class="done"><td>1</td><td><a href="https://leetcode.com/problems/two-sum/">Two Sum</a></td><td>Easy</td><td><a href="https://www.youtube.com/watch?v=KLlXCFG5TnA">watch</a></td><td>Solved unaided (<a href="../lessons/0001-two-sum-seen-map.html">L1</a>)</td></tr>
+<tr class="set"><td>49</td><td><a href="https://leetcode.com/problems/group-anagrams/">Group Anagrams</a></td><td>Medium</td><td><a href="https://www.youtube.com/watch?v=vzdNOK2oB2E">watch</a></td><td>In a lesson, not yet reported (<a href="../lessons/0019-trace-gate.html">L19</a>)</td></tr>
+<tr class="redo"><td>347</td><td><a href="https://leetcode.com/problems/top-k-frequent-elements/">Top K Frequent Elements</a></td><td>Medium</td><td><a href="https://www.youtube.com/watch?v=YPTqKIgVk-k">watch</a></td><td>Solved with help: redo cold (<a href="../lessons/0018-four-more-leetcode.html">L18</a>)</td></tr>
+<tr class="done"><td>238</td><td><a href="https://leetcode.com/problems/product-of-array-except-self/">Product of Array Except Self</a></td><td>Medium</td><td><a href="https://www.youtube.com/watch?v=bNvIQI2wAjk">watch</a></td><td>Solved unaided (<a href="../lessons/0024-bug-hunt-and-boundaries.html">L24</a>)</td></tr>
+<tr class=""><td>36</td><td><a href="https://leetcode.com/problems/valid-sudoku/">Valid Sudoku</a></td><td>Medium</td><td><a href="https://www.youtube.com/watch?v=TjFXEUCMqI8">watch</a></td><td></td></tr>
+<tr class=""><td>271</td><td><a href="https://leetcode.com/problems/encode-and-decode-strings/">Encode and Decode Strings</a></td><td>Medium</td><td><a href="https://www.youtube.com/watch?v=B1k_sxOSgv8">watch</a></td><td></td></tr>
+<tr class=""><td>128</td><td><a href="https://leetcode.com/problems/longest-consecutive-sequence/">Longest Consecutive Sequence</a></td><td>Medium</td><td><a href="https://www.youtube.com/watch?v=P6RZZMu_maU">watch</a></td><td></td></tr>
+</tbody></table>
+<h2>Two Pointers</h2>
+<table class="nc"><thead><tr><th>#</th><th>Problem</th><th>Level</th><th>Video</th><th>Status</th></tr></thead><tbody>
+<tr class="done"><td>125</td><td><a href="https://leetcode.com/problems/valid-palindrome/">Valid Palindrome</a></td><td>Easy</td><td><a href="https://www.youtube.com/watch?v=jJXJ16kPFWg">watch</a></td><td>Solved unaided (<a href="../lessons/0006-two-pointers-valid-palindrome.html">L6</a>)</td></tr>
+<tr class="done"><td>167</td><td><a href="https://leetcode.com/problems/two-sum-ii-input-array-is-sorted/">Two Sum II Input Array Is Sorted</a></td><td>Medium</td><td><a href="https://www.youtube.com/watch?v=cQ1Oz4ckceM">watch</a></td><td>Solved unaided (<a href="../lessons/0007-two-sum-sorted.html">L7</a>)</td></tr>
+<tr class=""><td>15</td><td><a href="https://leetcode.com/problems/3sum/">3Sum</a></td><td>Medium</td><td><a href="https://www.youtube.com/watch?v=jzZsG8n2R9A">watch</a></td><td></td></tr>
+<tr class=""><td>11</td><td><a href="https://leetcode.com/problems/container-with-most-water/">Container With Most Water</a></td><td>Medium</td><td><a href="https://www.youtube.com/watch?v=UuiTKBwPgAo">watch</a></td><td></td></tr>
+<tr class="hard"><td>42</td><td><a href="https://leetcode.com/problems/trapping-rain-water/">Trapping Rain Water</a></td><td>Hard</td><td><a href="https://www.youtube.com/watch?v=ZI2z5pq0TqA">watch</a></td><td>Later: Hard is out of scope for now</td></tr>
+</tbody></table>
+<h2>Sliding Window</h2>
+<table class="nc"><thead><tr><th>#</th><th>Problem</th><th>Level</th><th>Video</th><th>Status</th></tr></thead><tbody>
+<tr class="redo"><td>121</td><td><a href="https://leetcode.com/problems/best-time-to-buy-and-sell-stock/">Best Time to Buy And Sell Stock</a></td><td>Easy</td><td><a href="https://www.youtube.com/watch?v=1pkOgXD63yU">watch</a></td><td>Solved with help: redo cold (<a href="../lessons/0009-sliding-window.html">L9</a>)</td></tr>
+<tr class="set"><td>3</td><td><a href="https://leetcode.com/problems/longest-substring-without-repeating-characters/">Longest Substring Without Repeating Characters</a></td><td>Medium</td><td><a href="https://www.youtube.com/watch?v=wiGpQwVHdE0">watch</a></td><td>In a lesson, not yet reported (<a href="../lessons/0019-trace-gate.html">L19</a>)</td></tr>
+<tr class="redo"><td>424</td><td><a href="https://leetcode.com/problems/longest-repeating-character-replacement/">Longest Repeating Character Replacement</a></td><td>Medium</td><td><a href="https://www.youtube.com/watch?v=gqXU1UyA8pk">watch</a></td><td>Not passed yet: retry after the plan step (<a href="../lessons/0027-one-template-mixed-set.html">L27</a>)</td></tr>
+<tr class=""><td>567</td><td><a href="https://leetcode.com/problems/permutation-in-string/">Permutation In String</a></td><td>Medium</td><td><a href="https://www.youtube.com/watch?v=UbyhOgBN834">watch</a></td><td></td></tr>
+<tr class="hard"><td>76</td><td><a href="https://leetcode.com/problems/minimum-window-substring/">Minimum Window Substring</a></td><td>Hard</td><td><a href="https://www.youtube.com/watch?v=jSto0O4AJbM">watch</a></td><td>Later: Hard is out of scope for now</td></tr>
+<tr class="hard"><td>239</td><td><a href="https://leetcode.com/problems/sliding-window-maximum/">Sliding Window Maximum</a></td><td>Hard</td><td><a href="https://www.youtube.com/watch?v=DfljaUwZsOk">watch</a></td><td>Later: Hard is out of scope for now</td></tr>
+</tbody></table>
+<h2>Stack</h2>
+<table class="nc"><thead><tr><th>#</th><th>Problem</th><th>Level</th><th>Video</th><th>Status</th></tr></thead><tbody>
+<tr class="done"><td>20</td><td><a href="https://leetcode.com/problems/valid-parentheses/">Valid Parentheses</a></td><td>Easy</td><td><a href="https://www.youtube.com/watch?v=WTzjTskDFMg">watch</a></td><td>Solved unaided (<a href="../lessons/0023-binary-search.html">L23</a>)</td></tr>
+<tr class=""><td>155</td><td><a href="https://leetcode.com/problems/min-stack/">Min Stack</a></td><td>Medium</td><td><a href="https://www.youtube.com/watch?v=qkLl7nAwDPo">watch</a></td><td></td></tr>
+<tr class="done"><td>150</td><td><a href="https://leetcode.com/problems/evaluate-reverse-polish-notation/">Evaluate Reverse Polish Notation</a></td><td>Medium</td><td><a href="https://www.youtube.com/watch?v=iu0082c4HDE">watch</a></td><td>Solved unaided (<a href="../lessons/0027-one-template-mixed-set.html">L27</a>)</td></tr>
+<tr class=""><td>22</td><td><a href="https://leetcode.com/problems/generate-parentheses/">Generate Parentheses</a></td><td>Medium</td><td><a href="https://www.youtube.com/watch?v=s9fokUqJ76A">watch</a></td><td></td></tr>
+<tr class="redo"><td>739</td><td><a href="https://leetcode.com/problems/daily-temperatures/">Daily Temperatures</a></td><td>Medium</td><td><a href="https://www.youtube.com/watch?v=cTBiBSnjO3c">watch</a></td><td>Solved with help: redo cold (<a href="../lessons/0021-stacks.html">L21</a>)</td></tr>
+<tr class=""><td>853</td><td><a href="https://leetcode.com/problems/car-fleet/">Car Fleet</a></td><td>Medium</td><td><a href="https://www.youtube.com/watch?v=Pr6T-3yB9RM">watch</a></td><td></td></tr>
+<tr class="hard"><td>84</td><td><a href="https://leetcode.com/problems/largest-rectangle-in-histogram/">Largest Rectangle In Histogram</a></td><td>Hard</td><td><a href="https://www.youtube.com/watch?v=zx5Sw9130L0">watch</a></td><td>Later: Hard is out of scope for now</td></tr>
+</tbody></table>
+<h2>Binary Search</h2>
+<table class="nc"><thead><tr><th>#</th><th>Problem</th><th>Level</th><th>Video</th><th>Status</th></tr></thead><tbody>
+<tr class="done"><td>704</td><td><a href="https://leetcode.com/problems/binary-search/">Binary Search</a></td><td>Easy</td><td><a href="https://www.youtube.com/watch?v=s4DPM8ct1pI">watch</a></td><td>Solved unaided (<a href="../lessons/0023-binary-search.html">L23</a>)</td></tr>
+<tr class=""><td>74</td><td><a href="https://leetcode.com/problems/search-a-2d-matrix/">Search a 2D Matrix</a></td><td>Medium</td><td><a href="https://www.youtube.com/watch?v=Ber2pi2C0j0">watch</a></td><td></td></tr>
+<tr class=""><td>875</td><td><a href="https://leetcode.com/problems/koko-eating-bananas/">Koko Eating Bananas</a></td><td>Medium</td><td><a href="https://www.youtube.com/watch?v=U2SozAs9RzA">watch</a></td><td></td></tr>
+<tr class="done"><td>153</td><td><a href="https://leetcode.com/problems/find-minimum-in-rotated-sorted-array/">Find Minimum In Rotated Sorted Array</a></td><td>Medium</td><td><a href="https://www.youtube.com/watch?v=nIVW4P8b1VA">watch</a></td><td>Solved unaided (<a href="../lessons/0027-one-template-mixed-set.html">L27</a>)</td></tr>
+<tr class=""><td>33</td><td><a href="https://leetcode.com/problems/search-in-rotated-sorted-array/">Search In Rotated Sorted Array</a></td><td>Medium</td><td><a href="https://www.youtube.com/watch?v=U8XENwh8Oy8">watch</a></td><td></td></tr>
+<tr class=""><td>981</td><td><a href="https://leetcode.com/problems/time-based-key-value-store/">Time Based Key Value Store</a></td><td>Medium</td><td><a href="https://www.youtube.com/watch?v=fu2cD_6E8Hw">watch</a></td><td></td></tr>
+<tr class="hard"><td>4</td><td><a href="https://leetcode.com/problems/median-of-two-sorted-arrays/">Median of Two Sorted Arrays</a></td><td>Hard</td><td><a href="https://www.youtube.com/watch?v=q6IEA26hvXc">watch</a></td><td>Later: Hard is out of scope for now</td></tr>
+</tbody></table>
+<h2>Linked List</h2>
+<table class="nc"><thead><tr><th>#</th><th>Problem</th><th>Level</th><th>Video</th><th>Status</th></tr></thead><tbody>
+<tr class=""><td>206</td><td><a href="https://leetcode.com/problems/reverse-linked-list/">Reverse Linked List</a></td><td>Easy</td><td><a href="https://www.youtube.com/watch?v=G0_I-ZF0S38">watch</a></td><td></td></tr>
+<tr class=""><td>21</td><td><a href="https://leetcode.com/problems/merge-two-sorted-lists/">Merge Two Sorted Lists</a></td><td>Easy</td><td><a href="https://www.youtube.com/watch?v=XIdigk956u0">watch</a></td><td></td></tr>
+<tr class=""><td>143</td><td><a href="https://leetcode.com/problems/reorder-list/">Reorder List</a></td><td>Medium</td><td><a href="https://www.youtube.com/watch?v=S5bfdUTrKLM">watch</a></td><td></td></tr>
+<tr class=""><td>19</td><td><a href="https://leetcode.com/problems/remove-nth-node-from-end-of-list/">Remove Nth Node From End of List</a></td><td>Medium</td><td><a href="https://www.youtube.com/watch?v=XVuQxVej6y8">watch</a></td><td></td></tr>
+<tr class=""><td>138</td><td><a href="https://leetcode.com/problems/copy-list-with-random-pointer/">Copy List With Random Pointer</a></td><td>Medium</td><td><a href="https://www.youtube.com/watch?v=5Y2EiZST97Y">watch</a></td><td></td></tr>
+<tr class=""><td>2</td><td><a href="https://leetcode.com/problems/add-two-numbers/">Add Two Numbers</a></td><td>Medium</td><td><a href="https://www.youtube.com/watch?v=wgFPrzTjm7s">watch</a></td><td></td></tr>
+<tr class=""><td>141</td><td><a href="https://leetcode.com/problems/linked-list-cycle/">Linked List Cycle</a></td><td>Easy</td><td><a href="https://www.youtube.com/watch?v=gBTe7lFR3vc">watch</a></td><td></td></tr>
+<tr class=""><td>287</td><td><a href="https://leetcode.com/problems/find-the-duplicate-number/">Find The Duplicate Number</a></td><td>Medium</td><td><a href="https://www.youtube.com/watch?v=wjYnzkAhcNk">watch</a></td><td></td></tr>
+<tr class=""><td>146</td><td><a href="https://leetcode.com/problems/lru-cache/">LRU Cache</a></td><td>Medium</td><td><a href="https://www.youtube.com/watch?v=7ABFKPK2hD4">watch</a></td><td></td></tr>
+<tr class="hard"><td>23</td><td><a href="https://leetcode.com/problems/merge-k-sorted-lists/">Merge K Sorted Lists</a></td><td>Hard</td><td><a href="https://www.youtube.com/watch?v=q5a5OiGbT6Q">watch</a></td><td>Later: Hard is out of scope for now</td></tr>
+<tr class="hard"><td>25</td><td><a href="https://leetcode.com/problems/reverse-nodes-in-k-group/">Reverse Nodes In K Group</a></td><td>Hard</td><td><a href="https://www.youtube.com/watch?v=1UOPsfP85V4">watch</a></td><td>Later: Hard is out of scope for now</td></tr>
+</tbody></table>
+<h2>Trees</h2>
+<table class="nc"><thead><tr><th>#</th><th>Problem</th><th>Level</th><th>Video</th><th>Status</th></tr></thead><tbody>
+<tr class=""><td>226</td><td><a href="https://leetcode.com/problems/invert-binary-tree/">Invert Binary Tree</a></td><td>Easy</td><td><a href="https://www.youtube.com/watch?v=OnSn2XEQ4MY">watch</a></td><td></td></tr>
+<tr class=""><td>104</td><td><a href="https://leetcode.com/problems/maximum-depth-of-binary-tree/">Maximum Depth of Binary Tree</a></td><td>Easy</td><td><a href="https://www.youtube.com/watch?v=hTM3phVI6YQ">watch</a></td><td></td></tr>
+<tr class=""><td>543</td><td><a href="https://leetcode.com/problems/diameter-of-binary-tree/">Diameter of Binary Tree</a></td><td>Easy</td><td><a href="https://www.youtube.com/watch?v=bkxqA8Rfv04">watch</a></td><td></td></tr>
+<tr class=""><td>110</td><td><a href="https://leetcode.com/problems/balanced-binary-tree/">Balanced Binary Tree</a></td><td>Easy</td><td><a href="https://www.youtube.com/watch?v=QfJsau0ItOY">watch</a></td><td></td></tr>
+<tr class=""><td>100</td><td><a href="https://leetcode.com/problems/same-tree/">Same Tree</a></td><td>Easy</td><td><a href="https://www.youtube.com/watch?v=vRbbcKXCxOw">watch</a></td><td></td></tr>
+<tr class=""><td>572</td><td><a href="https://leetcode.com/problems/subtree-of-another-tree/">Subtree of Another Tree</a></td><td>Easy</td><td><a href="https://www.youtube.com/watch?v=E36O5SWp-LE">watch</a></td><td></td></tr>
+<tr class=""><td>235</td><td><a href="https://leetcode.com/problems/lowest-common-ancestor-of-a-binary-search-tree/">Lowest Common Ancestor of a Binary Search Tree</a></td><td>Medium</td><td><a href="https://www.youtube.com/watch?v=gs2LMfuOR9k">watch</a></td><td></td></tr>
+<tr class=""><td>102</td><td><a href="https://leetcode.com/problems/binary-tree-level-order-traversal/">Binary Tree Level Order Traversal</a></td><td>Medium</td><td><a href="https://www.youtube.com/watch?v=6ZnyEApgFYg">watch</a></td><td></td></tr>
+<tr class=""><td>199</td><td><a href="https://leetcode.com/problems/binary-tree-right-side-view/">Binary Tree Right Side View</a></td><td>Medium</td><td><a href="https://www.youtube.com/watch?v=d4zLyf32e3I">watch</a></td><td></td></tr>
+<tr class=""><td>1448</td><td><a href="https://leetcode.com/problems/count-good-nodes-in-binary-tree/">Count Good Nodes In Binary Tree</a></td><td>Medium</td><td><a href="https://www.youtube.com/watch?v=7cp5imvDzl4">watch</a></td><td></td></tr>
+<tr class=""><td>98</td><td><a href="https://leetcode.com/problems/validate-binary-search-tree/">Validate Binary Search Tree</a></td><td>Medium</td><td><a href="https://www.youtube.com/watch?v=s6ATEkipzow">watch</a></td><td></td></tr>
+<tr class=""><td>230</td><td><a href="https://leetcode.com/problems/kth-smallest-element-in-a-bst/">Kth Smallest Element In a Bst</a></td><td>Medium</td><td><a href="https://www.youtube.com/watch?v=5LUXSvjmGCw">watch</a></td><td></td></tr>
+<tr class=""><td>105</td><td><a href="https://leetcode.com/problems/construct-binary-tree-from-preorder-and-inorder-traversal/">Construct Binary Tree From Preorder And Inorder Traversal</a></td><td>Medium</td><td><a href="https://www.youtube.com/watch?v=ihj4IQGZ2zc">watch</a></td><td></td></tr>
+<tr class="hard"><td>124</td><td><a href="https://leetcode.com/problems/binary-tree-maximum-path-sum/">Binary Tree Maximum Path Sum</a></td><td>Hard</td><td><a href="https://www.youtube.com/watch?v=Hr5cWUld4vU">watch</a></td><td>Later: Hard is out of scope for now</td></tr>
+<tr class="hard"><td>297</td><td><a href="https://leetcode.com/problems/serialize-and-deserialize-binary-tree/">Serialize And Deserialize Binary Tree</a></td><td>Hard</td><td><a href="https://www.youtube.com/watch?v=u4JAi2JJhI8">watch</a></td><td>Later: Hard is out of scope for now</td></tr>
+</tbody></table>
+<h2>Tries</h2>
+<table class="nc"><thead><tr><th>#</th><th>Problem</th><th>Level</th><th>Video</th><th>Status</th></tr></thead><tbody>
+<tr class=""><td>208</td><td><a href="https://leetcode.com/problems/implement-trie-prefix-tree/">Implement Trie Prefix Tree</a></td><td>Medium</td><td><a href="https://www.youtube.com/watch?v=oobqoCJlHA0">watch</a></td><td></td></tr>
+<tr class=""><td>211</td><td><a href="https://leetcode.com/problems/design-add-and-search-words-data-structure/">Design Add And Search Words Data Structure</a></td><td>Medium</td><td><a href="https://www.youtube.com/watch?v=BTf05gs_8iU">watch</a></td><td></td></tr>
+<tr class="hard"><td>212</td><td><a href="https://leetcode.com/problems/word-search-ii/">Word Search II</a></td><td>Hard</td><td><a href="https://www.youtube.com/watch?v=asbcE9mZz_U">watch</a></td><td>Later: Hard is out of scope for now</td></tr>
+</tbody></table>
+<h2>Heap / Priority Queue</h2>
+<table class="nc"><thead><tr><th>#</th><th>Problem</th><th>Level</th><th>Video</th><th>Status</th></tr></thead><tbody>
+<tr class=""><td>703</td><td><a href="https://leetcode.com/problems/kth-largest-element-in-a-stream/">Kth Largest Element In a Stream</a></td><td>Easy</td><td><a href="https://www.youtube.com/watch?v=hOjcdrqMoQ8">watch</a></td><td></td></tr>
+<tr class=""><td>1046</td><td><a href="https://leetcode.com/problems/last-stone-weight/">Last Stone Weight</a></td><td>Easy</td><td><a href="https://www.youtube.com/watch?v=B-QCq79-Vfw">watch</a></td><td></td></tr>
+<tr class=""><td>973</td><td><a href="https://leetcode.com/problems/k-closest-points-to-origin/">K Closest Points to Origin</a></td><td>Medium</td><td><a href="https://www.youtube.com/watch?v=rI2EBUEMfTk">watch</a></td><td></td></tr>
+<tr class=""><td>215</td><td><a href="https://leetcode.com/problems/kth-largest-element-in-an-array/">Kth Largest Element In An Array</a></td><td>Medium</td><td><a href="https://www.youtube.com/watch?v=XEmy13g1Qxc">watch</a></td><td></td></tr>
+<tr class=""><td>621</td><td><a href="https://leetcode.com/problems/task-scheduler/">Task Scheduler</a></td><td>Medium</td><td><a href="https://www.youtube.com/watch?v=s8p8ukTyA2I">watch</a></td><td></td></tr>
+<tr class=""><td>355</td><td><a href="https://leetcode.com/problems/design-twitter/">Design Twitter</a></td><td>Medium</td><td><a href="https://www.youtube.com/watch?v=pNichitDD2E">watch</a></td><td></td></tr>
+<tr class="hard"><td>295</td><td><a href="https://leetcode.com/problems/find-median-from-data-stream/">Find Median From Data Stream</a></td><td>Hard</td><td><a href="https://www.youtube.com/watch?v=itmhHWaHupI">watch</a></td><td>Later: Hard is out of scope for now</td></tr>
+</tbody></table>
+<h2>Backtracking</h2>
+<table class="nc"><thead><tr><th>#</th><th>Problem</th><th>Level</th><th>Video</th><th>Status</th></tr></thead><tbody>
+<tr class=""><td>78</td><td><a href="https://leetcode.com/problems/subsets/">Subsets</a></td><td>Medium</td><td><a href="https://www.youtube.com/watch?v=REOH22Xwdkk">watch</a></td><td></td></tr>
+<tr class=""><td>39</td><td><a href="https://leetcode.com/problems/combination-sum/">Combination Sum</a></td><td>Medium</td><td><a href="https://www.youtube.com/watch?v=GBKI9VSKdGg">watch</a></td><td></td></tr>
+<tr class=""><td>46</td><td><a href="https://leetcode.com/problems/permutations/">Permutations</a></td><td>Medium</td><td><a href="https://www.youtube.com/watch?v=s7AvT7cGdSo">watch</a></td><td></td></tr>
+<tr class=""><td>90</td><td><a href="https://leetcode.com/problems/subsets-ii/">Subsets II</a></td><td>Medium</td><td><a href="https://www.youtube.com/watch?v=Vn2v6ajA7U0">watch</a></td><td></td></tr>
+<tr class=""><td>40</td><td><a href="https://leetcode.com/problems/combination-sum-ii/">Combination Sum II</a></td><td>Medium</td><td><a href="https://www.youtube.com/watch?v=rSA3t6BDDwg">watch</a></td><td></td></tr>
+<tr class=""><td>79</td><td><a href="https://leetcode.com/problems/word-search/">Word Search</a></td><td>Medium</td><td><a href="https://www.youtube.com/watch?v=pfiQ_PS1g8E">watch</a></td><td></td></tr>
+<tr class=""><td>131</td><td><a href="https://leetcode.com/problems/palindrome-partitioning/">Palindrome Partitioning</a></td><td>Medium</td><td><a href="https://www.youtube.com/watch?v=3jvWodd7ht0">watch</a></td><td></td></tr>
+<tr class=""><td>17</td><td><a href="https://leetcode.com/problems/letter-combinations-of-a-phone-number/">Letter Combinations of a Phone Number</a></td><td>Medium</td><td><a href="https://www.youtube.com/watch?v=0snEunUacZY">watch</a></td><td></td></tr>
+<tr class="hard"><td>51</td><td><a href="https://leetcode.com/problems/n-queens/">N Queens</a></td><td>Hard</td><td><a href="https://www.youtube.com/watch?v=Ph95IHmRp5M">watch</a></td><td>Later: Hard is out of scope for now</td></tr>
+</tbody></table>
+<h2>Graphs</h2>
+<table class="nc"><thead><tr><th>#</th><th>Problem</th><th>Level</th><th>Video</th><th>Status</th></tr></thead><tbody>
+<tr class=""><td>200</td><td><a href="https://leetcode.com/problems/number-of-islands/">Number of Islands</a></td><td>Medium</td><td><a href="https://www.youtube.com/watch?v=pV2kpPD66nE">watch</a></td><td></td></tr>
+<tr class=""><td>133</td><td><a href="https://leetcode.com/problems/clone-graph/">Clone Graph</a></td><td>Medium</td><td><a href="https://www.youtube.com/watch?v=mQeF6bN8hMk">watch</a></td><td></td></tr>
+<tr class=""><td>695</td><td><a href="https://leetcode.com/problems/max-area-of-island/">Max Area of Island</a></td><td>Medium</td><td><a href="https://www.youtube.com/watch?v=iJGr1OtmH0c">watch</a></td><td></td></tr>
+<tr class=""><td>417</td><td><a href="https://leetcode.com/problems/pacific-atlantic-water-flow/">Pacific Atlantic Water Flow</a></td><td>Medium</td><td><a href="https://www.youtube.com/watch?v=s-VkcjHqkGI">watch</a></td><td></td></tr>
+<tr class=""><td>130</td><td><a href="https://leetcode.com/problems/surrounded-regions/">Surrounded Regions</a></td><td>Medium</td><td><a href="https://www.youtube.com/watch?v=9z2BunfoZ5Y">watch</a></td><td></td></tr>
+<tr class=""><td>994</td><td><a href="https://leetcode.com/problems/rotting-oranges/">Rotting Oranges</a></td><td>Medium</td><td><a href="https://www.youtube.com/watch?v=y704fEOx0s0">watch</a></td><td></td></tr>
+<tr class=""><td>286</td><td><a href="https://leetcode.com/problems/walls-and-gates/">Walls And Gates</a></td><td>Medium</td><td><a href="https://www.youtube.com/watch?v=e69C6xhiSQE">watch</a></td><td></td></tr>
+<tr class=""><td>207</td><td><a href="https://leetcode.com/problems/course-schedule/">Course Schedule</a></td><td>Medium</td><td><a href="https://www.youtube.com/watch?v=EgI5nU9etnU">watch</a></td><td></td></tr>
+<tr class=""><td>210</td><td><a href="https://leetcode.com/problems/course-schedule-ii/">Course Schedule II</a></td><td>Medium</td><td><a href="https://www.youtube.com/watch?v=Akt3glAwyfY">watch</a></td><td></td></tr>
+<tr class=""><td>684</td><td><a href="https://leetcode.com/problems/redundant-connection/">Redundant Connection</a></td><td>Medium</td><td><a href="https://www.youtube.com/watch?v=FXWRE67PLL0">watch</a></td><td></td></tr>
+<tr class=""><td>323</td><td><a href="https://leetcode.com/problems/number-of-connected-components-in-an-undirected-graph/">Number of Connected Components In An Undirected Graph</a></td><td>Medium</td><td><a href="https://www.youtube.com/watch?v=8f1XPm4WOUc">watch</a></td><td></td></tr>
+<tr class=""><td>261</td><td><a href="https://leetcode.com/problems/graph-valid-tree/">Graph Valid Tree</a></td><td>Medium</td><td><a href="https://www.youtube.com/watch?v=bXsUuownnoQ">watch</a></td><td></td></tr>
+<tr class="hard"><td>127</td><td><a href="https://leetcode.com/problems/word-ladder/">Word Ladder</a></td><td>Hard</td><td><a href="https://www.youtube.com/watch?v=h9iTnkgv05E">watch</a></td><td>Later: Hard is out of scope for now</td></tr>
+</tbody></table>
+<h2>Advanced Graphs</h2>
+<table class="nc"><thead><tr><th>#</th><th>Problem</th><th>Level</th><th>Video</th><th>Status</th></tr></thead><tbody>
+<tr class="hard"><td>332</td><td><a href="https://leetcode.com/problems/reconstruct-itinerary/">Reconstruct Itinerary</a></td><td>Hard</td><td><a href="https://www.youtube.com/watch?v=ZyB_gQ8vqGA">watch</a></td><td>Later: Hard is out of scope for now</td></tr>
+<tr class=""><td>1584</td><td><a href="https://leetcode.com/problems/min-cost-to-connect-all-points/">Min Cost to Connect All Points</a></td><td>Medium</td><td><a href="https://www.youtube.com/watch?v=f7JOBJIC-NA">watch</a></td><td></td></tr>
+<tr class=""><td>743</td><td><a href="https://leetcode.com/problems/network-delay-time/">Network Delay Time</a></td><td>Medium</td><td><a href="https://www.youtube.com/watch?v=EaphyqKU4PQ">watch</a></td><td></td></tr>
+<tr class="hard"><td>778</td><td><a href="https://leetcode.com/problems/swim-in-rising-water/">Swim In Rising Water</a></td><td>Hard</td><td><a href="https://www.youtube.com/watch?v=amvrKlMLuGY">watch</a></td><td>Later: Hard is out of scope for now</td></tr>
+<tr class="hard"><td>269</td><td><a href="https://leetcode.com/problems/alien-dictionary/">Alien Dictionary</a></td><td>Hard</td><td><a href="https://www.youtube.com/watch?v=6kTZYvNNyps">watch</a></td><td>Later: Hard is out of scope for now</td></tr>
+<tr class=""><td>787</td><td><a href="https://leetcode.com/problems/cheapest-flights-within-k-stops/">Cheapest Flights Within K Stops</a></td><td>Medium</td><td><a href="https://www.youtube.com/watch?v=5eIK3zUdYmE">watch</a></td><td></td></tr>
+</tbody></table>
+<h2>1-D Dynamic Programming</h2>
+<table class="nc"><thead><tr><th>#</th><th>Problem</th><th>Level</th><th>Video</th><th>Status</th></tr></thead><tbody>
+<tr class=""><td>70</td><td><a href="https://leetcode.com/problems/climbing-stairs/">Climbing Stairs</a></td><td>Easy</td><td><a href="https://www.youtube.com/watch?v=Y0lT9Fck7qI">watch</a></td><td></td></tr>
+<tr class=""><td>746</td><td><a href="https://leetcode.com/problems/min-cost-climbing-stairs/">Min Cost Climbing Stairs</a></td><td>Easy</td><td><a href="https://www.youtube.com/watch?v=ktmzAZWkEZ0">watch</a></td><td></td></tr>
+<tr class=""><td>198</td><td><a href="https://leetcode.com/problems/house-robber/">House Robber</a></td><td>Medium</td><td><a href="https://www.youtube.com/watch?v=73r3KWiEvyk">watch</a></td><td></td></tr>
+<tr class=""><td>213</td><td><a href="https://leetcode.com/problems/house-robber-ii/">House Robber II</a></td><td>Medium</td><td><a href="https://www.youtube.com/watch?v=rWAJCfYYOvM">watch</a></td><td></td></tr>
+<tr class=""><td>5</td><td><a href="https://leetcode.com/problems/longest-palindromic-substring/">Longest Palindromic Substring</a></td><td>Medium</td><td><a href="https://www.youtube.com/watch?v=XYQecbcd6_c">watch</a></td><td></td></tr>
+<tr class=""><td>647</td><td><a href="https://leetcode.com/problems/palindromic-substrings/">Palindromic Substrings</a></td><td>Medium</td><td><a href="https://www.youtube.com/watch?v=4RACzI5-du8">watch</a></td><td></td></tr>
+<tr class=""><td>91</td><td><a href="https://leetcode.com/problems/decode-ways/">Decode Ways</a></td><td>Medium</td><td><a href="https://www.youtube.com/watch?v=6aEyTjOwlJU">watch</a></td><td></td></tr>
+<tr class=""><td>322</td><td><a href="https://leetcode.com/problems/coin-change/">Coin Change</a></td><td>Medium</td><td><a href="https://www.youtube.com/watch?v=H9bfqozjoqs">watch</a></td><td></td></tr>
+<tr class=""><td>152</td><td><a href="https://leetcode.com/problems/maximum-product-subarray/">Maximum Product Subarray</a></td><td>Medium</td><td><a href="https://www.youtube.com/watch?v=lXVy6YWFcRM">watch</a></td><td></td></tr>
+<tr class=""><td>139</td><td><a href="https://leetcode.com/problems/word-break/">Word Break</a></td><td>Medium</td><td><a href="https://www.youtube.com/watch?v=Sx9NNgInc3A">watch</a></td><td></td></tr>
+<tr class=""><td>300</td><td><a href="https://leetcode.com/problems/longest-increasing-subsequence/">Longest Increasing Subsequence</a></td><td>Medium</td><td><a href="https://www.youtube.com/watch?v=cjWnW0hdF1Y">watch</a></td><td></td></tr>
+<tr class=""><td>416</td><td><a href="https://leetcode.com/problems/partition-equal-subset-sum/">Partition Equal Subset Sum</a></td><td>Medium</td><td><a href="https://www.youtube.com/watch?v=IsvocB5BJhw">watch</a></td><td></td></tr>
+</tbody></table>
+<h2>2-D Dynamic Programming</h2>
+<table class="nc"><thead><tr><th>#</th><th>Problem</th><th>Level</th><th>Video</th><th>Status</th></tr></thead><tbody>
+<tr class=""><td>62</td><td><a href="https://leetcode.com/problems/unique-paths/">Unique Paths</a></td><td>Medium</td><td><a href="https://www.youtube.com/watch?v=IlEsdxuD4lY">watch</a></td><td></td></tr>
+<tr class=""><td>1143</td><td><a href="https://leetcode.com/problems/longest-common-subsequence/">Longest Common Subsequence</a></td><td>Medium</td><td><a href="https://www.youtube.com/watch?v=Ua0GhsJSlWM">watch</a></td><td></td></tr>
+<tr class=""><td>309</td><td><a href="https://leetcode.com/problems/best-time-to-buy-and-sell-stock-with-cooldown/">Best Time to Buy And Sell Stock With Cooldown</a></td><td>Medium</td><td><a href="https://www.youtube.com/watch?v=I7j0F7AHpb8">watch</a></td><td></td></tr>
+<tr class=""><td>518</td><td><a href="https://leetcode.com/problems/coin-change-ii/">Coin Change II</a></td><td>Medium</td><td><a href="https://www.youtube.com/watch?v=Mjy4hd2xgrs">watch</a></td><td></td></tr>
+<tr class=""><td>494</td><td><a href="https://leetcode.com/problems/target-sum/">Target Sum</a></td><td>Medium</td><td><a href="https://www.youtube.com/watch?v=g0npyaQtAQM">watch</a></td><td></td></tr>
+<tr class=""><td>97</td><td><a href="https://leetcode.com/problems/interleaving-string/">Interleaving String</a></td><td>Medium</td><td><a href="https://www.youtube.com/watch?v=3Rw3p9LrgvE">watch</a></td><td></td></tr>
+<tr class="hard"><td>329</td><td><a href="https://leetcode.com/problems/longest-increasing-path-in-a-matrix/">Longest Increasing Path In a Matrix</a></td><td>Hard</td><td><a href="https://www.youtube.com/watch?v=wCc_nd-GiEc">watch</a></td><td>Later: Hard is out of scope for now</td></tr>
+<tr class="hard"><td>115</td><td><a href="https://leetcode.com/problems/distinct-subsequences/">Distinct Subsequences</a></td><td>Hard</td><td><a href="https://www.youtube.com/watch?v=-RDzMJ33nx8">watch</a></td><td>Later: Hard is out of scope for now</td></tr>
+<tr class=""><td>72</td><td><a href="https://leetcode.com/problems/edit-distance/">Edit Distance</a></td><td>Medium</td><td><a href="https://www.youtube.com/watch?v=XYi2-LPrwm4">watch</a></td><td></td></tr>
+<tr class="hard"><td>312</td><td><a href="https://leetcode.com/problems/burst-balloons/">Burst Balloons</a></td><td>Hard</td><td><a href="https://www.youtube.com/watch?v=VFskby7lUbw">watch</a></td><td>Later: Hard is out of scope for now</td></tr>
+<tr class="hard"><td>10</td><td><a href="https://leetcode.com/problems/regular-expression-matching/">Regular Expression Matching</a></td><td>Hard</td><td><a href="https://www.youtube.com/watch?v=HAA8mgxlov8">watch</a></td><td>Later: Hard is out of scope for now</td></tr>
+</tbody></table>
+<h2>Greedy</h2>
+<table class="nc"><thead><tr><th>#</th><th>Problem</th><th>Level</th><th>Video</th><th>Status</th></tr></thead><tbody>
+<tr class="done"><td>53</td><td><a href="https://leetcode.com/problems/maximum-subarray/">Maximum Subarray</a></td><td>Medium</td><td><a href="https://www.youtube.com/watch?v=5WZl3MMT0Eg">watch</a></td><td>Solved unaided (<a href="../lessons/0018-four-more-leetcode.html">L18</a>)</td></tr>
+<tr class=""><td>55</td><td><a href="https://leetcode.com/problems/jump-game/">Jump Game</a></td><td>Medium</td><td><a href="https://www.youtube.com/watch?v=Yan0cv2cLy8">watch</a></td><td></td></tr>
+<tr class=""><td>45</td><td><a href="https://leetcode.com/problems/jump-game-ii/">Jump Game II</a></td><td>Medium</td><td><a href="https://www.youtube.com/watch?v=dJ7sWiOoK7g">watch</a></td><td></td></tr>
+<tr class=""><td>134</td><td><a href="https://leetcode.com/problems/gas-station/">Gas Station</a></td><td>Medium</td><td><a href="https://www.youtube.com/watch?v=lJwbPZGo05A">watch</a></td><td></td></tr>
+<tr class=""><td>846</td><td><a href="https://leetcode.com/problems/hand-of-straights/">Hand of Straights</a></td><td>Medium</td><td><a href="https://www.youtube.com/watch?v=amnrMCVd2YI">watch</a></td><td></td></tr>
+<tr class=""><td>1899</td><td><a href="https://leetcode.com/problems/merge-triplets-to-form-target-triplet/">Merge Triplets to Form Target Triplet</a></td><td>Medium</td><td><a href="https://www.youtube.com/watch?v=kShkQLQZ9K4">watch</a></td><td></td></tr>
+<tr class=""><td>763</td><td><a href="https://leetcode.com/problems/partition-labels/">Partition Labels</a></td><td>Medium</td><td><a href="https://www.youtube.com/watch?v=B7m8UmZE-vw">watch</a></td><td></td></tr>
+<tr class=""><td>678</td><td><a href="https://leetcode.com/problems/valid-parenthesis-string/">Valid Parenthesis String</a></td><td>Medium</td><td><a href="https://www.youtube.com/watch?v=QhPdNS143Qg">watch</a></td><td></td></tr>
+</tbody></table>
+<h2>Intervals</h2>
+<table class="nc"><thead><tr><th>#</th><th>Problem</th><th>Level</th><th>Video</th><th>Status</th></tr></thead><tbody>
+<tr class=""><td>57</td><td><a href="https://leetcode.com/problems/insert-interval/">Insert Interval</a></td><td>Medium</td><td><a href="https://www.youtube.com/watch?v=A8NUOmlwOlM">watch</a></td><td></td></tr>
+<tr class=""><td>56</td><td><a href="https://leetcode.com/problems/merge-intervals/">Merge Intervals</a></td><td>Medium</td><td><a href="https://www.youtube.com/watch?v=44H3cEC2fFM">watch</a></td><td></td></tr>
+<tr class=""><td>435</td><td><a href="https://leetcode.com/problems/non-overlapping-intervals/">Non Overlapping Intervals</a></td><td>Medium</td><td><a href="https://www.youtube.com/watch?v=nONCGxWoUfM">watch</a></td><td></td></tr>
+<tr class=""><td>252</td><td><a href="https://leetcode.com/problems/meeting-rooms/">Meeting Rooms</a></td><td>Easy</td><td><a href="https://www.youtube.com/watch?v=PaJxqZVPhbg">watch</a></td><td></td></tr>
+<tr class=""><td>253</td><td><a href="https://leetcode.com/problems/meeting-rooms-ii/">Meeting Rooms II</a></td><td>Medium</td><td><a href="https://www.youtube.com/watch?v=FdzJmTCVyJU">watch</a></td><td></td></tr>
+<tr class="hard"><td>1851</td><td><a href="https://leetcode.com/problems/minimum-interval-to-include-each-query/">Minimum Interval to Include Each Query</a></td><td>Hard</td><td><a href="https://www.youtube.com/watch?v=5hQ5WWW5awQ">watch</a></td><td>Later: Hard is out of scope for now</td></tr>
+</tbody></table>
+<h2>Math &amp; Geometry</h2>
+<table class="nc"><thead><tr><th>#</th><th>Problem</th><th>Level</th><th>Video</th><th>Status</th></tr></thead><tbody>
+<tr class=""><td>48</td><td><a href="https://leetcode.com/problems/rotate-image/">Rotate Image</a></td><td>Medium</td><td><a href="https://www.youtube.com/watch?v=fMSJSS7eO1w">watch</a></td><td></td></tr>
+<tr class=""><td>54</td><td><a href="https://leetcode.com/problems/spiral-matrix/">Spiral Matrix</a></td><td>Medium</td><td><a href="https://www.youtube.com/watch?v=BJnMZNwUk1M">watch</a></td><td></td></tr>
+<tr class=""><td>73</td><td><a href="https://leetcode.com/problems/set-matrix-zeroes/">Set Matrix Zeroes</a></td><td>Medium</td><td><a href="https://www.youtube.com/watch?v=T41rL0L3Pnw">watch</a></td><td></td></tr>
+<tr class=""><td>202</td><td><a href="https://leetcode.com/problems/happy-number/">Happy Number</a></td><td>Easy</td><td><a href="https://www.youtube.com/watch?v=ljz85bxOYJ0">watch</a></td><td></td></tr>
+<tr class=""><td>66</td><td><a href="https://leetcode.com/problems/plus-one/">Plus One</a></td><td>Easy</td><td><a href="https://www.youtube.com/watch?v=jIaA8boiG1s">watch</a></td><td></td></tr>
+<tr class=""><td>50</td><td><a href="https://leetcode.com/problems/powx-n/">Pow(x, n)</a></td><td>Medium</td><td><a href="https://www.youtube.com/watch?v=g9YQyYi4IQQ">watch</a></td><td></td></tr>
+<tr class=""><td>43</td><td><a href="https://leetcode.com/problems/multiply-strings/">Multiply Strings</a></td><td>Medium</td><td><a href="https://www.youtube.com/watch?v=1vZswirL8Y8">watch</a></td><td></td></tr>
+<tr class=""><td>2013</td><td><a href="https://leetcode.com/problems/detect-squares/">Detect Squares</a></td><td>Medium</td><td><a href="https://www.youtube.com/watch?v=bahebearrDc">watch</a></td><td></td></tr>
+</tbody></table>
+<h2>Bit Manipulation</h2>
+<table class="nc"><thead><tr><th>#</th><th>Problem</th><th>Level</th><th>Video</th><th>Status</th></tr></thead><tbody>
+<tr class=""><td>136</td><td><a href="https://leetcode.com/problems/single-number/">Single Number</a></td><td>Easy</td><td><a href="https://www.youtube.com/watch?v=qMPX1AOa83k">watch</a></td><td></td></tr>
+<tr class=""><td>191</td><td><a href="https://leetcode.com/problems/number-of-1-bits/">Number of 1 Bits</a></td><td>Easy</td><td><a href="https://www.youtube.com/watch?v=5Km3utixwZs">watch</a></td><td></td></tr>
+<tr class=""><td>338</td><td><a href="https://leetcode.com/problems/counting-bits/">Counting Bits</a></td><td>Easy</td><td><a href="https://www.youtube.com/watch?v=RyBM56RIWrM">watch</a></td><td></td></tr>
+<tr class=""><td>190</td><td><a href="https://leetcode.com/problems/reverse-bits/">Reverse Bits</a></td><td>Easy</td><td><a href="https://www.youtube.com/watch?v=UcoN6UjAI64">watch</a></td><td></td></tr>
+<tr class=""><td>268</td><td><a href="https://leetcode.com/problems/missing-number/">Missing Number</a></td><td>Easy</td><td><a href="https://www.youtube.com/watch?v=WnPLSRLSANE">watch</a></td><td></td></tr>
+<tr class=""><td>371</td><td><a href="https://leetcode.com/problems/sum-of-two-integers/">Sum of Two Integers</a></td><td>Medium</td><td><a href="https://www.youtube.com/watch?v=gVUrDV4tZfY">watch</a></td><td></td></tr>
+<tr class=""><td>7</td><td><a href="https://leetcode.com/problems/reverse-integer/">Reverse Integer</a></td><td>Medium</td><td><a href="https://www.youtube.com/watch?v=HAgLH58IgJQ">watch</a></td><td></td></tr>
+</tbody></table>  </div>
+  <p class="next">Want a lesson built from one section? Ask, e.g. "next lesson from the Linked List section".</p>
+</main>
+</body>
+</html>

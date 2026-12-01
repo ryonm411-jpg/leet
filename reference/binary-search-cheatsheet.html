@@ -29,6 +29,20 @@
     return -1                       # here lo is the insertion point</code></pre>
   <p>Time O(log n): a million items take about 20 checks. Space O(1).</p>
 
+  <h2>Template: find the boundary (first True)</h2>
+  <p>Use this one for every "first index where…" question. It's the same loop as above, plus <strong>record, then keep going</strong>. From <a href="../lessons/0027-one-template-mixed-set.html">Lesson 27</a>, built from your own Search Range code.</p>
+  <pre><code>lo, hi = 0, len(nums) - 1
+answer = len(nums)              # "none found"
+while lo &lt;= hi:
+    mid = (lo + hi) // 2
+    if test(nums[mid]):         # True: mid might be the answer
+        answer = mid
+        hi = mid - 1            # look further left
+    else:
+        lo = mid + 1
+return answer</code></pre>
+  <p>Last True instead? Record, then <code>lo = mid + 1</code>. Test reads <code>nums[mid + 1]</code>? Then <code>hi = len(nums) - 2</code>. Never write <code>hi = mid</code> with <code>lo &lt;= hi</code>: when <code>lo == hi</code> it loops forever.</p>
+
   <h2>Variants</h2>
   <table>
     <tr><th>Problem asks for</th><th>Change</th></tr>

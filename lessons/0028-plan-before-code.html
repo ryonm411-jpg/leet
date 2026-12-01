@@ -1,0 +1,277 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Plan Before Code</title>
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<main>
+  <p class="kicker">Lesson 28 · Interview practice · Sliding windows, with the plan written before the code</p>
+  <h1>Plan before code</h1>
+  <p class="meta">About 75-90 minutes · Warm-ups, then four problems and a bonus, all from or next to the <a href="../reference/neetcode-150.html">NeetCode 150</a> · Your win: every hand check right before you code, and fewer than 3 runs on each problem</p>
+
+  <p class="lede">Lesson 27 split cleanly in two. When you knew the idea before you typed (both binary searches), you passed on run 1. When you didn't (Max Average, Character Replacement), you typed a guess and spent runs looking for the idea. The timer ran out on both. In an interview, nothing runs, so the idea has to come first. This lesson hides each editor until you've <strong>written the plan in plain English and followed it by hand on a small input</strong>. The answer to that input isn't on the page, and your hand answer is checked.</p>
+
+  <h2>Warm-up: four slips from Lesson 27</h2>
+  <div class="recall" data-skill="end-index-bounds" data-prompt="A window starts at <code>left</code> and ends at <code>right</code>, both included. Type its length using <code>left</code> and <code>right</code>." data-answers="right - left + 1 || right-left+1 || (right - left) + 1 || 1 + right - left" data-why="Check it with one item: left = right = 3 gives 3 - 3 + 1 = 1. Lesson 27 had right - left - 1 and left - right + 1."></div>
+
+  <div class="recall" data-skill="python-builtins-recall" data-prompt="<code>counts</code> is a dict from letter to count. Type the expression for the biggest count." data-answers="max(counts.values()) || max(counts.values( ))" data-why=".values is the method itself. .values() calls it and gives the counts. Without the (), max gets a method and raises TypeError: 'builtin_function_or_method' object is not iterable, your Lesson 27 error."></div>
+
+  <pre><code>def letters_used(word):
+    list = [ch for ch in word]
+    return len(list(set(word)))</code></pre>
+  <div class="quiz" data-skill="python-shadow-builtins">
+    <p class="q">What does <code>letters_used("aab")</code> do?</p>
+    <div class="options">
+      <button data-correct data-why="Line 2 makes list mean your list ['a', 'a', 'b']. Line 3 calls list(...), which now calls your list, not the built-in. TypeError: 'list' object is not callable. A name means one thing at a time, the last thing it was given. Last lesson it was dict, here it's list.">TypeError, list not callable</button>
+      <button data-why="That's what it would do with any other name on line 2. Here line 2 replaced the built-in list, so list(...) calls your list.">Returns two distinct letters</button>
+      <button data-why="list was assigned on line 2, so it exists. It's just no longer the built-in.">NameError, list not defined</button>
+      <button data-why="The list comprehension on line 2 is fine. The error is on line 3, where your list gets called like a function.">SyntaxError on line two</button>
+    </div>
+  </div>
+
+  <pre><code>def first_count(s):
+    count = {}
+    for ch in s:
+        count[ch] = count.get(ch, 0) + 1
+    first = s[0]
+    return count[s[first]]</code></pre>
+  <div class="quiz" data-skill="index-vs-value">
+    <p class="q">What does <code>first_count("ABA")</code> do?</p>
+    <div class="options">
+      <button data-correct data-why="first holds the letter &quot;A&quot;, not a position. s[first] is s[&quot;A&quot;], indexing a string with a letter: TypeError: string indices must be integers. That's the exact Lesson 27 error. You wanted count[first], since first is already the key.">TypeError, string index letter</button>
+      <button data-why="2 is the intent: there are two A's. But s[first] tries s[&quot;A&quot;], and strings only take whole-number indexes.">Returns two for A</button>
+      <button data-why="It never reads count. It fails first at s[first], because first is a letter, not a position.">KeyError on the count</button>
+      <button data-why="Python never turns a letter into a position on its own. s[&quot;A&quot;] is a TypeError.">Returns one for B</button>
+    </div>
+  </div>
+
+  <h2>Two window shapes, in words</h2>
+  <p>Your plan for each problem is one of these, plus <strong>the rule</strong> that's special to the problem. (Sources: the <a href="https://www.techinterviewhandbook.org/algorithms/array/">Tech Interview Handbook's array page</a>, under sliding window, and NeetCode's videos, linked in the <a href="../reference/neetcode-150.html">tracker</a>.)</p>
+  <div class="callout">
+    <p><strong>Fixed size k.</strong> Build the first window once, before the loop. Then each step adds the new item and removes the one <code>k</code> places back. Record after each step.</p>
+    <p><strong>Grows and shrinks.</strong> Each step, add <code>right</code>'s item. <em>While</em> the window breaks the rule, remove <code>left</code>'s item and move <code>left</code> on. Then the window is allowed, so record <code>right - left + 1</code>.</p>
+    <p>The rule is the hard part. Say it with numbers: "the window breaks when ___ is more than ___".</p>
+  </div>
+
+  <h2>How to work each problem</h2>
+  <ol>
+    <li>Write the plan in the boxes, in plain English. No code.</li>
+    <li>Follow your plan by hand on the small input and type its answer. If it's wrong, fix the <em>plan</em> before the editor opens. Don't fix it in code.</li>
+    <li>Code exactly that plan. Read it once for names: is each one assigned in this function?</li>
+    <li>Predict what your code returns on the smallest example, then run.</li>
+  </ol>
+  <p class="small">Cold retries mean no looking back at old lessons or cheat sheets until you're done.</p>
+
+  <h2>Problem 1: Maximum Average Subarray I, cold</h2>
+  <div id="timer-1"></div>
+  <p class="small"><a href="https://leetcode.com/problems/maximum-average-subarray-i/">LeetCode 643</a>, Easy. Retry of <a href="0027-one-template-mixed-set.html">Lesson 27</a>, which took 7 runs.</p>
+  <p>Given <code>nums</code> and <code>k</code> (with <code>1 &lt;= k &lt;= len(nums)</code>), return the biggest average of any <strong>contiguous</strong> run of exactly <code>k</code> numbers. O(n).</p>
+  <p><strong>Examples:</strong> <code>[1, 2], 2</code> gives <code>1.5</code>. <code>[1, 12, -5, -6, 50, 3], 4</code> gives <code>12.75</code>.</p>
+  <div id="plan-1"></div>
+  <div id="predict-1"></div>
+  <div id="ex-1"></div>
+  <details data-solution="max-average-hint-2">
+    <summary>Stuck for 6 minutes? Show a hint</summary>
+    <p>Keep sums, not averages. The biggest average belongs to the biggest sum, so divide by <code>k</code> once, at the very end.</p>
+  </details>
+
+  <h2>Problem 2: Best Time to Buy and Sell Stock, cold</h2>
+  <div id="timer-2"></div>
+  <p class="small"><a href="https://leetcode.com/problems/best-time-to-buy-and-sell-stock/">LeetCode 121</a>, Easy. <a href="../reference/neetcode-150.html">NeetCode 150</a>, Sliding Window. In <a href="0009-sliding-window.html">Lesson 9</a> you opened the solution, so this is the redo.</p>
+  <p><code>prices[i]</code> is a stock's price on day <code>i</code>. Buy on one day and sell on a <strong>later</strong> day. Return the biggest profit, or <code>0</code> if no trade makes money. O(n).</p>
+  <p><strong>Examples:</strong> <code>[5]</code> gives <code>0</code>. <code>[7, 1, 5, 3, 6, 4]</code> gives <code>5</code> (buy at 1, sell at 6). <code>[7, 6, 4, 3, 1]</code> gives <code>0</code>.</p>
+  <div id="plan-2"></div>
+  <div id="predict-2"></div>
+  <div id="ex-2"></div>
+  <details data-solution="stock-hint-2">
+    <summary>Stuck for 6 minutes? Show a hint</summary>
+    <p>For each day, imagine selling that day. The best day to have bought is the cheapest day <em>so far</em>. So carry the cheapest price seen so far, and the best profit so far.</p>
+  </details>
+
+  <h2>Problem 3: Permutation in String</h2>
+  <div id="timer-3"></div>
+  <p class="small"><a href="https://leetcode.com/problems/permutation-in-string/">LeetCode 567</a>, Medium. New. <a href="../reference/neetcode-150.html">NeetCode 150</a>, Sliding Window. Statement written from memory, as LeetCode blocks automated reading.</p>
+  <p>Return <code>True</code> if some rearrangement of <code>s1</code> appears in <code>s2</code> as a <strong>contiguous</strong> piece, else <code>False</code>. Both hold lowercase letters only. Aim for O(n), where n is <code>len(s2)</code>.</p>
+  <p><strong>Examples:</strong> <code>"a", "a"</code> gives <code>True</code>. <code>"ab", "eidbaooo"</code> gives <code>True</code>, because <code>"ba"</code> is in it. <code>"ab", "eidboaoo"</code> gives <code>False</code>. <code>"abc", "ab"</code> gives <code>False</code>.</p>
+  <div class="quiz" data-skill="pattern-recognition">
+    <p class="q">Which pattern fits?</p>
+    <div class="options">
+      <button data-correct data-why="Any match is exactly len(s1) letters long and contiguous. So slide a window of that fixed size along s2, keeping letter counts, and compare them with s1's counts.">Sliding window</button>
+      <button data-why="Nothing is sorted, and halving doesn't apply. A match is a contiguous piece of fixed length, so slide a window.">Binary search</button>
+      <button data-why="Walking in from both ends fits sorted pairs. Here you check every contiguous piece of one length, which is a sliding window.">Two pointers</button>
+      <button data-why="Nothing is undone in last-in order. You compare letter counts across a moving piece, so it's a window.">Stack of values</button>
+    </div>
+  </div>
+  <div id="plan-3"></div>
+  <div id="predict-3"></div>
+  <div id="ex-3"></div>
+  <details data-solution="permutation-hint">
+    <summary>Stuck for 8 minutes? Show a hint</summary>
+    <p>Two count dicts: <code>need</code> for <code>s1</code>, and <code>have</code> for the first <code>len(s1)</code> letters of <code>s2</code>. Python compares dicts with <code>==</code>. When you slide, add the new letter, take one off the letter that leaves, and <strong>delete</strong> it from <code>have</code> if its count hits 0. Otherwise <code>{"a": 1, "b": 0}</code> won't equal <code>{"a": 1}</code>.</p>
+  </details>
+
+  <h2>Problem 4: Longest Repeating Character Replacement, retry</h2>
+  <div id="timer-4"></div>
+  <p class="small"><a href="https://leetcode.com/problems/longest-repeating-character-replacement/">LeetCode 424</a>, Medium. <a href="../reference/neetcode-150.html">NeetCode 150</a>. Not passed in <a href="0027-one-template-mixed-set.html">Lesson 27</a>. You've now seen the rule, so this checks you can turn it into code from a plan.</p>
+  <p><code>s</code> holds uppercase letters. You may change at most <code>k</code> letters into any other uppercase letter. Return the length of the longest run of <strong>one repeated letter</strong> you can make. O(n).</p>
+  <p><strong>Examples:</strong> <code>"A", 0</code> gives <code>1</code>. <code>"ABAB", 2</code> gives <code>4</code>. <code>"AABABBA", 1</code> gives <code>4</code>.</p>
+  <div id="plan-4"></div>
+  <div id="predict-4"></div>
+  <div id="ex-4"></div>
+  <details data-solution="char-replace-hint-2">
+    <summary>Stuck for 8 minutes? Show a hint</summary>
+    <p>A window can become one letter if you change everything that isn't its most common letter. That's <code>(right - left + 1) - top</code> changes, where <code>top</code> is the biggest count in the window. It breaks the rule when that's more than <code>k</code>. Start <code>left = 0</code> and loop <code>for right in range(len(s))</code>. Don't start <code>right</code> at 1, and don't move <code>right</code> by hand.</p>
+  </details>
+
+  <h2>Bonus: Longest Substring Without Repeating Characters</h2>
+  <div id="timer-5"></div>
+  <p class="small"><a href="https://leetcode.com/problems/longest-substring-without-repeating-characters/">LeetCode 3</a>, Medium. <a href="../reference/neetcode-150.html">NeetCode 150</a>. It was in <a href="0019-trace-gate.html">Lesson 19</a>, which you haven't reported, so it's new as far as I know.</p>
+  <p>Return the length of the longest <strong>contiguous</strong> piece of <code>s</code> with no letter appearing twice. <code>s</code> may hold letters, digits, symbols and spaces. O(n).</p>
+  <p><strong>Examples:</strong> <code>""</code> gives <code>0</code>. <code>"abcabcbb"</code> gives <code>3</code> (<code>"abc"</code>). <code>"bbbbb"</code> gives <code>1</code>. <code>"pwwkew"</code> gives <code>3</code> (<code>"wke"</code>).</p>
+  <div id="plan-5"></div>
+  <div id="predict-5"></div>
+  <div id="ex-5"></div>
+  <details data-solution="longest-substring-hint">
+    <summary>Stuck for 10 minutes? Show a hint</summary>
+    <p>Keep a <code>set</code> of the letters in the window. The window breaks when the new letter is already in the set. While it is, remove <code>s[left]</code> from the set and move <code>left</code> on. Then add the new letter and record the length.</p>
+  </details>
+
+  <h2>After the set</h2>
+  <p>Watch NeetCode's videos for 567 and 3 (linked in the <a href="../reference/neetcode-150.html">tracker</a>) and compare them with your plans. Then submit on LeetCode. Cheat sheets, once you're done: <a href="../reference/sliding-window-cheatsheet.html">sliding window</a> (now with the grow-and-shrink template), <a href="../reference/python-rules.html">Python rules</a>. <strong>Primary source:</strong> the <a href="https://www.techinterviewhandbook.org/coding-interview-techniques/">Tech Interview Handbook's coding interview techniques</a>. Reread the steps before coding: clarify, work an example, then pick an approach.</p>
+  <p>Previous: <a href="0027-one-template-mixed-set.html">Lesson 27</a>. Lesson 25 (<a href="0025-system-design-first-steps.html">system design</a>) is still there for a break from code.</p>
+
+  <h2>Your results</h2>
+  <p>Paste this into the chat. Your written plans appear in it, so I can see where an idea went wrong.</p>
+  <div id="results"></div>
+
+  <p class="next"><strong>Ask me anything.</strong> If your hand check keeps disagreeing with the answer, paste your plan and I'll ask you about the step where it goes wrong.</p>
+</main>
+
+<script src="../assets/quiz.js"></script>
+<script src="../assets/recall.js"></script>
+<script src="../assets/timer.js"></script>
+<script src="../assets/python-exercise.js"></script>
+<script src="../assets/plan.js"></script>
+<script src="../assets/predict.js"></script>
+<script src="../assets/progress.js"></script>
+<script>
+  // Plans and predictions must be mounted before mountResults, so the results panel lists them.
+  // Each hand check uses an input whose answer is NOT on the page.
+  mountPlan(1, {
+    prompts: ["What does the window hold, and how big is it?", "What changes at each step as it slides?", "What do you keep track of, and what do you return?"],
+    input: "[3, -1, 4, 1], k = 2", expected: 2.5,
+  });
+  mountPlan(2, {
+    prompts: ["What do you carry as you walk through the days?", "What do you check or update on each day?", "What do you return, and when is it 0?"],
+    input: "[2, 9, 1, 5]", expected: 7,
+  });
+  mountPlan(3, {
+    prompts: ["How big is the window, and why that size?", "How do you tell that a window is a rearrangement of s1?", "What changes in your counts when the window slides one step?"],
+    input: "s1 = \"ab\", s2 = \"xbay\"", expected: 1,
+    ask: "At which start index is the first window that matches?",
+  });
+  mountPlan(4, {
+    prompts: ["What does the window hold, and what do you count?", "When does the window break the rule? Say it with numbers.", "What do you record, and when?"],
+    input: "\"AABCA\", k = 1", expected: 3,
+  });
+  mountPlan(5, {
+    prompts: ["What does the window hold?", "When does it break the rule, and how do you fix it?", "What do you record, and when?"],
+    input: "\"dvdf\"", expected: 3,
+  });
+  mountPredict(1, { skill: "implement-max-average", example: "[1, 2], 2", expected: 1.5 });
+  mountPredict(2, { skill: "implement-max-profit", example: "[5]", expected: 0 });
+  mountPredict(3, { skill: "implement-permutation-in-string", example: "\"a\", \"a\"", expected: true });
+  mountPredict(4, { skill: "implement-char-replacement", example: "\"A\", 0", expected: 1 });
+  mountPredict(5, { skill: "implement-longest-substring", example: "\"\"", expected: 0 });
+  mountResults(document.getElementById("results"), { lesson: "Lesson 28: Plan before code" });
+  [[1, 15], [2, 15], [3, 25], [4, 25], [5, 25]].forEach(([n, m]) =>
+    mountTimer(document.getElementById("timer-" + n), { label: "problem " + n, minutes: m }));
+
+  const ones = Array(100000).fill(1);
+  mountExercise(document.getElementById("ex-1"), {
+    starter: "def find_max_average(nums, k):\n    ",
+    skill: "implement-max-average",
+    fn: "find_max_average",
+    cases: [
+      { label: "[1, 2], 2", args: [[1, 2], 2], expected: 1.5 },
+      { label: "[1, 12, -5, -6, 50, 3], 4", args: [[1, 12, -5, -6, 50, 3], 4], expected: 12.75 },
+      { label: "one number, [-5], 1", args: [[-5], 1], expected: -5, hidden: true },
+      { label: "best run is the first one, [0, 4, 0, 3, 2], 1", args: [[0, 4, 0, 3, 2], 1], expected: 4, hidden: true },
+      { label: "best run is the last one, [4, 0, 0, 0, 9], 1", args: [[4, 0, 0, 0, 9], 1], expected: 9, hidden: true },
+      { label: "all negative, [-1, -3, -2], 2", args: [[-1, -3, -2], 2], expected: -2, hidden: true },
+      { label: "100,000 ones, k = 50,000", args: [ones, 50000], expected: 1, maxMs: 150, hidden: true },
+    ],
+  });
+
+  const falling = Array.from({ length: 100000 }, (_, i) => 100000 - i);
+  mountExercise(document.getElementById("ex-2"), {
+    starter: "def max_profit(prices):\n    ",
+    skill: "implement-max-profit",
+    fn: "max_profit",
+    cases: [
+      { label: "[5]", args: [[5]], expected: 0 },
+      { label: "[7, 1, 5, 3, 6, 4]", args: [[7, 1, 5, 3, 6, 4]], expected: 5 },
+      { label: "[7, 6, 4, 3, 1]", args: [[7, 6, 4, 3, 1]], expected: 0 },
+      { label: "best sale before a new low, [2, 4, 1]", args: [[2, 4, 1]], expected: 2, hidden: true },
+      { label: "new low, then a better trade, [3, 8, 1, 6]", args: [[3, 8, 1, 6]], expected: 5, hidden: true },
+      { label: "100,000 falling prices", args: [falling], expected: 0, maxMs: 150, hidden: true },
+    ],
+  });
+
+  const bigS1 = "ab".repeat(500);
+  mountExercise(document.getElementById("ex-3"), {
+    starter: "def check_inclusion(s1, s2):\n    ",
+    skill: "implement-permutation-in-string",
+    fn: "check_inclusion",
+    cases: [
+      { label: "\"a\", \"a\"", args: ["a", "a"], expected: true },
+      { label: "\"ab\", \"eidbaooo\"", args: ["ab", "eidbaooo"], expected: true },
+      { label: "\"ab\", \"eidboaoo\"", args: ["ab", "eidboaoo"], expected: false },
+      { label: "\"abc\", \"ab\"", args: ["abc", "ab"], expected: false },
+      { label: "match at the very end, \"adc\", \"dcda\"", args: ["adc", "dcda"], expected: true, hidden: true },
+      { label: "repeated letters, \"aab\", \"abab\"", args: ["aab", "abab"], expected: true, hidden: true },
+      { label: "same letters, wrong counts, \"hello\", \"ooolleoooleh\"", args: ["hello", "ooolleoooleh"], expected: false, hidden: true },
+      { label: "1,000-letter s1, 20,800-letter s2", args: [bigS1, "a".repeat(20000) + "b".repeat(500) + "a".repeat(300)], expected: true, maxMs: 300, hidden: true },
+      { label: "1,000-letter s1, no match", args: [bigS1, "a".repeat(20000) + "b".repeat(499) + "c" + "a".repeat(300)], expected: false, maxMs: 300, hidden: true },
+    ],
+  });
+
+  const abab = "AB".repeat(3000);
+  mountExercise(document.getElementById("ex-4"), {
+    starter: "def character_replacement(s, k):\n    ",
+    skill: "implement-char-replacement",
+    fn: "character_replacement",
+    cases: [
+      { label: "\"A\", 0", args: ["A", 0], expected: 1 },
+      { label: "\"ABAB\", 2", args: ["ABAB", 2], expected: 4 },
+      { label: "\"AABABBA\", 1", args: ["AABABBA", 1], expected: 4 },
+      { label: "no changes, \"ABCDE\", 0", args: ["ABCDE", 0], expected: 1, hidden: true },
+      { label: "run at the end, \"ABBB\", 0", args: ["ABBB", 0], expected: 3, hidden: true },
+      { label: "k bigger than s, \"ABCD\", 10", args: ["ABCD", 10], expected: 4, hidden: true },
+      { label: "change both ends, \"BAAAB\", 2", args: ["BAAAB", 2], expected: 5, hidden: true },
+      { label: "6,000 letters, k = 1000", args: [abab, 1000], expected: 2001, maxMs: 150, hidden: true },
+    ],
+  });
+
+  const alphabetRuns = "abcdefghijklmnopqrstuvwxyz".repeat(400);
+  mountExercise(document.getElementById("ex-5"), {
+    starter: "def length_of_longest_substring(s):\n    ",
+    skill: "implement-longest-substring",
+    fn: "length_of_longest_substring",
+    cases: [
+      { label: "\"\"", args: [""], expected: 0 },
+      { label: "\"abcabcbb\"", args: ["abcabcbb"], expected: 3 },
+      { label: "\"bbbbb\"", args: ["bbbbb"], expected: 1 },
+      { label: "\"pwwkew\"", args: ["pwwkew"], expected: 3 },
+      { label: "one space, \" \"", args: [" "], expected: 1, hidden: true },
+      { label: "\"abba\"", args: ["abba"], expected: 2, hidden: true },
+      { label: "repeat far back, \"tmmzuxt\"", args: ["tmmzuxt"], expected: 5, hidden: true },
+      { label: "10,400 letters", args: [alphabetRuns], expected: 26, maxMs: 150, hidden: true },
+    ],
+  });
+</script>
+</body>
+</html>

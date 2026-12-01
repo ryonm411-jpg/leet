@@ -35,6 +35,25 @@
     return best</code></pre>
   <p>Like a seen map, it carries what it needs from the left, but here that's a single number, so space is O(1).</p>
 
+  <h2>The template: grows and shrinks</h2>
+  <p>From <a href="../lessons/0028-plan-before-code.html">Lesson 28</a>. The only part that changes between problems is <strong>the rule</strong>, so say it with numbers before you code.</p>
+  <pre><code>def longest_ok(s):
+    left = 0
+    best = 0
+    for right in range(len(s)):        # never move right by hand
+        # add s[right] to the window's counts or set
+        while window_breaks_rule():    # e.g. length - top count &gt; k, or s[right] already seen
+            # remove s[left] from the counts or set
+            left += 1
+        best = max(best, right - left + 1)   # length is right - left + 1
+    return best</code></pre>
+  <table>
+    <tr><th>Problem</th><th>The window breaks when…</th></tr>
+    <tr><td>Longest Substring Without Repeating (3)</td><td>the new letter is already in the window's set</td></tr>
+    <tr><td>Character Replacement (424)</td><td>length − biggest count &gt; k</td></tr>
+    <tr><td>Minimum Size Subarray (209), shortest</td><td>sum ≥ target: record <em>inside</em> the while, then shrink</td></tr>
+  </table>
+
   <h2>Which pattern?</h2>
   <table>
     <tr><th>Clue</th><th>Pattern</th></tr>

@@ -4,7 +4,7 @@
 // mountResults(element, { lesson: "Lesson 1: Two Sum" })
 function mountResults(root, { lesson }) {
   const storageKey = "lesson-results:" + lesson;
-  const quizzes = [...document.querySelectorAll(".quiz[data-skill], .recall[data-skill], .predict[data-skill]")];
+  const quizzes = [...document.querySelectorAll(".quiz[data-skill], .recall[data-skill], .predict[data-skill], .plan[data-skill]")];
   let quizResults = {}; // quiz position in the page -> { correct, answer }
   let exercises = {}; // skill -> { runs, passed, problems, firstCode, lastCode }
   let solutionsOpened = []; // data-solution values, "" when the attribute has no value
@@ -41,6 +41,7 @@ function mountResults(root, { lesson }) {
         : result.correct ? "correct first try"
         : `missed first try, chose "${result.answer}"`;
       lines.push(`${quiz.dataset.skill}: ${outcome}`);
+      if (result && result.note) lines.push("  " + result.note);
     });
     const skills = Object.keys(exercises);
     if (skills.length === 0) lines.push("exercise: not run");
@@ -73,7 +74,7 @@ function mountResults(root, { lesson }) {
     const index = quizzes.indexOf(detail.quiz);
     // Keep the earliest answer, even if the quiz is answered again after a refresh.
     if (index === -1 || quizResults[index]) return;
-    quizResults[index] = { correct: detail.correct, answer: detail.answer };
+    quizResults[index] = { correct: detail.correct, answer: detail.answer, note: detail.note };
     update();
   });
   document.addEventListener("lesson:exercise", ({ detail }) => {
