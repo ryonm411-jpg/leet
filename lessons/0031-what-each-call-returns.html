@@ -1,0 +1,329 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>What Each Call Gives Back</title>
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<main>
+  <p class="kicker">Lesson 31 · Interview practice · Trees, second pass: what each recursive call gives back</p>
+  <h1>What each call gives back</h1>
+  <p class="meta">About 85-100 minutes · A cold linked list retry, a short drill on how recursive answers come back up, then a cold Subtree and two new Easies from the <a href="../reference/neetcode-150.html">NeetCode 150</a> · Do it on a different day from <a href="0030-trees-and-recursion.html">Lesson 30</a> · Your win: say what one call gives back before you write it, and pass Balanced in 2 runs or fewer</p>
+
+  <p class="lede">In <a href="0030-trees-and-recursion.html">Lesson 30</a> your Max Depth and Same Tree passed on the first run. Your Invert's first try ended <code>return root.val + left + right</code>, the sum line from the example, in a function that must give back a node. Your first Subtree passed its own True/False answers back in as trees. Both come from one gap: <strong>knowing what a call gives back</strong>. This lesson makes that the first thing you say about every recursive function.</p>
+
+  <h2>Warm-up 1: two quick recalls</h2>
+  <div class="recall" data-skill="python-builtins-recall" data-prompt="Divide <code>a</code> by <code>b</code>, rounding toward zero, so <code>a = -7</code>, <code>b = 2</code> gives <code>-3</code>. Type the expression." data-answers="int(a / b) || int(a/b)" data-why="a // b rounds down, toward minus infinity, so -7 // 2 is -4. int(a / b) divides exactly (-3.5), then int cuts off the fraction, toward zero: -3. You chose // in Lessons 27 and 29."></div>
+
+  <pre><code>def reverse_list(head):
+    prev = None
+    curr = head
+    while curr.next:
+        nxt = curr.next
+        curr.next = prev
+        prev = curr
+        curr = nxt
+    return prev</code></pre>
+  <div class="quiz" data-skill="linked-list-basics">
+    <p class="q">This was close to your first Lesson 30 try. On <code>1 -> 2 -> 3</code>, which node's <code>.next</code> never gets turned around?</p>
+    <div class="options">
+      <button data-why="Node 1 is turned on the first pass: its next becomes None.">Node 1 only</button>
+      <button data-why="Node 2 is turned on the second pass: its next becomes node 1.">Node 2 only</button>
+      <button data-correct data-why="When curr is node 3, curr.next is None, so the loop stops before turning node 3. prev is node 2, and the function returns 2 -> 1. With while curr: the loop runs once more, turns node 3, and leaves curr at None, which is the end you want. The same rule as arrays: decide which items the loop body must reach, then check the last one.">Node 3 only</button>
+      <button data-why="Trace the last pass: curr is node 3 and curr.next is None, so the while test is False.">No node left</button>
+    </div>
+  </div>
+
+  <h2>Warm-up 2: Linked List Cycle, cold</h2>
+  <div id="timer-1"></div>
+  <p class="small"><a href="https://leetcode.com/problems/linked-list-cycle/">LeetCode 141</a>, Easy. <a href="../reference/neetcode-150.html">NeetCode 150</a>, Linked List. A cold retry: it didn't pass in <a href="0029-linked-lists.html">Lesson 29</a>. No looking back.</p>
+  <p>Return <code>True</code> if the list has a <strong>cycle</strong>: some node's <code>next</code> points back to an earlier node, so a walk would never reach <code>None</code>. Otherwise return <code>False</code>. Your function only gets <code>head</code>. The tests describe the cycle with "tail links to index 1", meaning the last node's <code>next</code> is the node at position 1, but your code never sees that number. O(n).</p>
+  <p><strong>Examples:</strong> <code>1</code> with no cycle gives <code>False</code>. <code>3 -> 2 -> 0 -> -4</code> with the tail linking to index 1 gives <code>True</code>. <code>1 -> 2</code> with the tail linking to index 0 gives <code>True</code>.</p>
+  <p class="small">Before you run: does every path through your loop move <code>curr</code> forward, or return? A loop that can do neither runs forever.</p>
+  <div id="predict-1"></div>
+  <div id="ex-1"></div>
+  <details data-solution="list-cycle-hint">
+    <summary>Stuck for 6 minutes? Show a hint</summary>
+    <p>Keep a <code>set</code> of the <strong>nodes</strong> you've visited. At each node: if it's already in the set, return <code>True</code> right there. Otherwise add it and move to <code>.next</code>. If you reach <code>None</code>, return <code>False</code>.</p>
+  </details>
+
+  <h2>How answers come back up</h2>
+  <p>A recursive call doesn't finish until the call it made finishes. So the calls go <strong>down</strong> to the base case first, and then the answers come back <strong>up</strong>, one level at a time. Each level gets its child's answer and builds its own answer from it. Here's <code>total([4, 1, 5])</code> from Lesson 30, where you chose 5:</p>
+  <pre><code>def total(nums):
+    if not nums:
+        return 0
+    return nums[0] + total(nums[1:])
+
+going down                      coming back up
+total([4, 1, 5])  waits for ... returns 4 + 6  = 10
+  total([1, 5])   waits for ... returns 1 + 5  = 6
+    total([5])    waits for ... returns 5 + 0  = 5
+      total([])   base case     returns 0</code></pre>
+  <p>5 is what <code>total([5])</code> gives back, one level from the bottom. It isn't the final answer, because two more levels each add their own item on the way up. <strong>Read a recursive function from the bottom up:</strong> base case first, then each caller. <a href="https://www.techinterviewhandbook.org/algorithms/recursion/">Tech Interview Handbook: recursion</a>.</p>
+
+  <p>Now you fill in the right-hand column. Start at the bottom.</p>
+  <pre><code>def product(nums):
+    if not nums:
+        return 1
+    return nums[0] * product(nums[1:])</code></pre>
+  <div class="recall" data-skill="recursion-basics" data-prompt="What does <code>product([4])</code> give back?" data-answers="4" data-why="product([]) is the base case, 1. Then product([4]) is 4 * 1 = 4."></div>
+  <div class="recall" data-skill="recursion-basics" data-prompt="What does <code>product([3, 4])</code> give back?" data-answers="12" data-why="3 * product([4]) = 3 * 4 = 12."></div>
+  <div class="recall" data-skill="recursion-basics" data-prompt="What does <code>product([2, 3, 4])</code> give back?" data-answers="24" data-why="2 * product([3, 4]) = 2 * 12 = 24. Every level multiplies its own item in on the way up."></div>
+
+  <p>Trees work the same way, except each node waits for <em>two</em> calls. For <code>max_depth</code> (your Lesson 30 code) on <code>[1, 2, 3, null, 4]</code>:</p>
+  <pre><code>      1
+     / \
+    2   3
+     \
+      4</code></pre>
+  <div class="recall" data-skill="recursion-basics" data-prompt="What does <code>max_depth</code> give back at node <code>4</code>?" data-answers="1" data-why="Both children are None, so both calls give back 0, and 1 + max(0, 0) = 1."></div>
+  <div class="recall" data-skill="recursion-basics" data-prompt="What does it give back at node <code>2</code>?" data-answers="2" data-why="Its left call (None) gives 0, its right call (node 4) gives 1. 1 + max(0, 1) = 2."></div>
+  <div class="recall" data-skill="recursion-basics" data-prompt="What does it give back at the root, <code>1</code>?" data-answers="3" data-why="Node 2 gave 2 and node 3 gave 1. 1 + max(2, 1) = 3."></div>
+
+  <h2>Three ways it goes wrong</h2>
+  <pre><code>def count_down(n):
+    print(n)
+    count_down(n - 1)</code></pre>
+  <div class="quiz" data-skill="recursion-basics">
+    <p class="q">How many numbers does <code>count_down(2)</code> print?</p>
+    <div class="options">
+      <button data-why="It doesn't stop at 1. Nothing in the function says when to stop.">2 numbers</button>
+      <button data-why="It doesn't stop at 0 either. 0 isn't special unless the code checks for it.">3 numbers</button>
+      <button data-why="The first line of every call prints n, so it prints at least 2.">1 number</button>
+      <button data-correct data-why="There's no base case, so it prints 2, 1, 0, -1, -2 ... until Python gives up after about 1,000 waiting calls with RecursionError. In Lesson 30 you chose 'Returns 2' for length() with no base case. Look for the line that returns without calling itself. If there isn't one, it never stops.">~1,000 numbers</button>
+    </div>
+  </div>
+
+  <pre><code>def contains(root, x):
+    if root is None:
+        return False
+    if root.val == x:
+        return True
+    contains(root.left, x) or contains(root.right, x)</code></pre>
+  <div class="quiz" data-skill="trace-before-run">
+    <p class="q">On the tree <code>[5, 3]</code>, what does <code>contains(root, 3)</code> give back?</p>
+    <div class="options">
+      <button data-why="The call on node 3 does give back True, to the root's call. But the root's last line drops it: there's no return in front.">True</button>
+      <button data-why="False only comes from the base case, and the root's call never reaches it.">False</button>
+      <button data-correct data-why="The root's call works out True on its last line, then throws it away and falls off the end, which gives back None. Fix: return contains(root.left, x) or contains(root.right, x). In Lesson 30 you chose True for the same bug. When you read your own code, look for any line that calls the function without return in front or a name to store it in.">None</button>
+      <button data-why="contains(root.left, x) on node 3 is fine, and on None it hits the base case before .val.">AttributeError</button>
+    </div>
+  </div>
+
+  <p>The third way is the one from your own code. Say what one call gives back, and every <code>return</code> line has to give back that kind.</p>
+  <div class="quiz" data-skill="recursion-return-type">
+    <p class="q">In Invert Binary Tree, what does <code>invert_tree(root.left)</code> give back?</p>
+    <div class="options">
+      <button data-why="Invert never adds anything up. The sum line came from the tree_sum example.">a number</button>
+      <button data-correct data-why="It gives back the root of the inverted left subtree, a node (or None for an empty side). So invert_tree's own last line must give back a node too: return root. Your first try returned root.val + left + right, which adds an int to a node, hence TypeError: unsupported operand type(s) for +: 'int' and 'NoneType'.">a node</button>
+      <button data-why="Same Tree gives back True or False. Invert gives back a tree.">a bool</button>
+      <button data-why="The tests show a list, but that's the test harness turning your returned node into LeetCode's list form.">a list</button>
+    </div>
+  </div>
+
+  <pre><code>def is_subtree(root, sub_root):
+    ...
+    left = is_subtree(root.left, sub_root)
+    right = is_subtree(root.right, sub_root)
+    return is_subtree(left, right)</code></pre>
+  <div class="quiz" data-skill="recursion-return-type">
+    <p class="q">From your first Subtree try. What kind of thing is in <code>left</code>?</p>
+    <div class="options">
+      <button data-why="Nothing here counts or measures. Look at what is_subtree gives back.">a number</button>
+      <button data-why="root.left is a node, but left holds what the call gave back, not what went in.">a node</button>
+      <button data-correct data-why="is_subtree gives back True or False, so left and right are bools. Passing them back in as trees made the next call do True.val: AttributeError: 'bool' object has no attribute 'val'. To combine two bools, use or: return left or right.">a bool</button>
+      <button data-why="Only lists come from list literals, list() or slicing. A call gives back whatever its return lines give back.">a list</button>
+    </div>
+  </div>
+
+  <div class="callout">
+    <p><strong>The tree recipe, now with step 0.</strong> (0) Say what one call gives back: a number, a node, or True/False. (1) Return that kind for an empty tree. (2) Ask each side, and store each answer in a name or <code>return</code> it. (3) Combine, giving back the same kind. Full version in the <a href="../reference/tree-cheatsheet.html">tree cheat sheet</a>.</p>
+  </div>
+  <div class="callout">
+    <p><strong>When the function gives back the wrong kind for the job, write a helper.</strong> Subtree gives back True/False, but at each node it needs "is the tree here the same?", so it uses <code>is_same_tree</code>. Balanced and Diameter below need each node's <em>height</em>, which neither returns. So you write a <code>height</code> helper that gives back a number, and use it inside. A helper can sit above your function or inside it.</p>
+  </div>
+
+  <h2>How to work each problem</h2>
+  <ol>
+    <li>Plan in English, starting with what one call gives back.</li>
+    <li>Follow the <em>written</em> plan by hand on the small input. Draw the tree first.</li>
+    <li>Code exactly that plan. Check every <code>return</code> line gives back the kind you named, and every recursive call is stored or returned.</li>
+    <li>Predict what your code returns on the smallest example, then run.</li>
+  </ol>
+
+  <h2>Problem 2: Subtree of Another Tree, cold</h2>
+  <div id="timer-2"></div>
+  <p class="small"><a href="https://leetcode.com/problems/subtree-of-another-tree/">LeetCode 572</a>, Easy on NeetCode's list. <a href="../reference/neetcode-150.html">NeetCode 150</a>, Trees. Lesson 30 needed the hint. You'll need a same-tree check too: write it again from memory.</p>
+  <p>Return <code>True</code> if <code>sub_root</code> appears inside <code>root</code>: some node of <code>root</code>, together with <strong>everything below it</strong>, is the same tree as <code>sub_root</code>. A tree counts as a subtree of itself. O(n × m) is fine.</p>
+  <p><strong>Examples:</strong> <code>[1]</code> and <code>[1]</code> give <code>True</code>. <code>[3, 4, 5, 1, 2]</code> and <code>[4, 1, 2]</code> give <code>True</code>. <code>[3, 4, 5, 1, 2, null, null, null, null, 0]</code> and <code>[4, 1, 2]</code> give <code>False</code>.</p>
+  <div id="plan-2"></div>
+  <div id="predict-2"></div>
+  <div id="ex-2"></div>
+  <details data-solution="subtree-hint">
+    <summary>Stuck for 8 minutes? Show a hint</summary>
+    <p>Two functions. <code>is_same_tree(p, q)</code>: both None gives True, one None gives False, different values give False, else left-and-right same. <code>is_subtree(root, sub_root)</code>: None gives False; if <code>is_same_tree(root, sub_root)</code>, True; else look in the left <strong>or</strong> the right. <code>sub_root</code> never changes as you search.</p>
+  </details>
+
+  <h2>Problem 3: Balanced Binary Tree</h2>
+  <div id="timer-3"></div>
+  <p class="small"><a href="https://leetcode.com/problems/balanced-binary-tree/">LeetCode 110</a>, Easy. <a href="../reference/neetcode-150.html">NeetCode 150</a>, Trees. New. Statements here are written from memory, as LeetCode blocks automated reading.</p>
+  <p>A tree is <strong>height-balanced</strong> if at <strong>every</strong> node, the heights of its left and right subtrees differ by at most 1. An empty tree is balanced. Return <code>True</code> or <code>False</code>. The height of a tree is its max depth from Lesson 30. O(n log n) is fine here; O(n) is the bonus point.</p>
+  <p><strong>Examples:</strong> <code>[]</code> gives <code>True</code>. <code>[3, 9, 20, null, null, 15, 7]</code> gives <code>True</code>. <code>[1, 2, 2, 3, 3, null, null, 4, 4]</code> gives <code>False</code>.</p>
+  <div id="plan-3"></div>
+  <div id="predict-3"></div>
+  <div id="ex-3"></div>
+  <details data-solution="balanced-hint">
+    <summary>Stuck for 7 minutes? Show a hint</summary>
+    <p>Write <code>height(node)</code> first (it's your Max Depth). Then <code>is_balanced(root)</code>: an empty tree is True. Otherwise this node is fine if <code>abs(height(root.left) - height(root.right)) &lt;= 1</code>, and the whole tree is balanced only if this node is fine <strong>and</strong> the left subtree is balanced <strong>and</strong> the right one is. Checking only the root misses trees that are lopsided further down.</p>
+  </details>
+
+  <h2>Bonus: Diameter of Binary Tree</h2>
+  <div id="timer-4"></div>
+  <p class="small"><a href="https://leetcode.com/problems/diameter-of-binary-tree/">LeetCode 543</a>, Easy. <a href="../reference/neetcode-150.html">NeetCode 150</a>, Trees. New, and the first one where the answer isn't what the helper gives back.</p>
+  <p>The <strong>diameter</strong> is the number of <strong>edges</strong> (links, not nodes) on the longest path between any two nodes. The path may or may not pass through the root. Return it.</p>
+  <p><strong>Examples:</strong> <code>[1, 2]</code> gives <code>1</code>. <code>[1, 2, 3, 4, 5]</code> gives <code>3</code> (the path 4, 2, 1, 3 or 5, 2, 1, 3). <code>[]</code> gives <code>0</code>.</p>
+  <div id="plan-4"></div>
+  <div id="predict-4"></div>
+  <div id="ex-4"></div>
+  <details data-solution="diameter-hint">
+    <summary>Stuck for 8 minutes? Show a hint</summary>
+    <p>Every path bends at one highest node. A path bending at <code>node</code> has <code>height(node.left) + height(node.right)</code> edges. So the answer is the biggest of that over all nodes. Simple version: a recursive function that takes the max of the bend here, the diameter of the left and the diameter of the right. One-pass version: inside <code>height</code>, update a <code>best</code> variable (it needs <code>nonlocal best</code>) before returning the height.</p>
+  </details>
+
+  <h2>After the set</h2>
+  <p>Watch NeetCode's videos for 141, 572, 110 and 543 (linked in the <a href="../reference/neetcode-150.html">tracker</a>), then submit on LeetCode. NeetCode does Balanced and Diameter in one pass: compare that with what you wrote. Then reread the <a href="../reference/tree-cheatsheet.html">tree cheat sheet</a>, which now has step 0 and the helper pattern. <strong>Source:</strong> <a href="https://www.techinterviewhandbook.org/algorithms/tree/">Tech Interview Handbook: trees</a>, whose list of tree techniques starts with exactly this kind of height and depth recursion.</p>
+  <p>Previous: <a href="0030-trees-and-recursion.html">Lesson 30</a>. Merge Two Sorted Lists comes back cold in the next set. <a href="0028-plan-before-code.html">Lesson 28</a> (sliding window retries) is still unreported, if you want a break from trees.</p>
+
+  <h2>Your results</h2>
+  <p>Paste this into the chat. Your written plans appear in it.</p>
+  <div id="results"></div>
+
+  <p class="next"><strong>Ask me anything.</strong> If you want to watch answers come back up, ask me to step through any of these on a tree you pick, one call at a time.</p>
+</main>
+
+<script src="../assets/quiz.js"></script>
+<script src="../assets/recall.js"></script>
+<script src="../assets/timer.js"></script>
+<script src="../assets/structures.js"></script>
+<script src="../assets/python-exercise.js"></script>
+<script src="../assets/plan.js"></script>
+<script src="../assets/predict.js"></script>
+<script src="../assets/progress.js"></script>
+<script>
+  // Plans and predictions must be mounted before mountResults, so the results panel lists them.
+  // Every plan starts with what one call gives back (Lesson 30's Invert and Subtree bugs).
+  // Each hand-check input is NOT on the page, and the likely wrong plan gets it wrong:
+  //   Subtree: stopping when the root VALUE matches gives False. Balanced: checking only the root gives True.
+  //   Diameter: only the path through the root gives 3, and counting nodes gives 5.
+  mountPlan(2, {
+    prompts: ["What does one call of is_subtree give back, and what does a same-tree check give back?", "What do you check at one node of root?", "If it doesn't match there, where do you look next, and how do you combine?"],
+    input: "root = [4, 1, 4, null, null, 1, 2], sub_root = [4, 1, 2]", expected: "True",
+    ask: "Draw both trees. What does your plan return?",
+  });
+  mountPlan(3, {
+    prompts: ["What does one call give back, and what does your helper give back?", "What makes a single node fine or not fine?", "How does the answer for the whole tree come from the nodes?"],
+    input: "[1, 2, 3, 4, null, null, 5, 6, null, null, 7]", expected: "False",
+    ask: "Draw it, then follow your plan. What does it return?",
+  });
+  mountPlan(4, {
+    prompts: ["What does your helper give back, and what does the main function give back?", "How long is the longest path that bends at one node?", "How do you get the answer over all nodes?"],
+    input: "[1, 2, null, 3, 4, 5, null, null, 6]", expected: 4,
+    ask: "Draw it, then follow your plan. What diameter does it give?",
+  });
+  mountPredict(1, { skill: "implement-list-cycle", example: "1, no cycle", expected: false });
+  mountPredict(2, { skill: "implement-subtree", example: "[1] and [1]", expected: true });
+  mountPredict(3, { skill: "implement-balanced-tree", example: "[]", expected: true });
+  mountPredict(4, { skill: "implement-diameter", example: "[1, 2]", expected: 1 });
+  mountResults(document.getElementById("results"), { lesson: "Lesson 31: What each call gives back" });
+  [[1, 15], [2, 20], [3, 20], [4, 25]].forEach(([n, m]) =>
+    mountTimer(document.getElementById("timer-" + n), { label: n === 1 ? "warm-up" : n === 4 ? "bonus" : "problem " + n, minutes: m }));
+
+  const range = (a, b) => Array.from({ length: b - a }, (_, i) => a + i);
+  const listStarter = (sig) => "# class ListNode:\n#     def __init__(self, val=0, next=None):\n#         self.val = val\n#         self.next = next\n\ndef " + sig + ":\n    ";
+  const treeStarter = (sig) => "# class TreeNode:\n#     def __init__(self, val=0, left=None, right=None):\n#         self.val = val\n#         self.left = left\n#         self.right = right\n\ndef " + sig + ":\n    ";
+  // A tree that is one long chain to the left: [1, 2, null, 3, null, ...]
+  const leftChain = (n) => [1].concat(...range(2, n + 1).map((k) => [k, null]));
+  // A full tree with 2^levels - 1 nodes, values 1, 2, 3, ... row by row.
+  const full = (levels) => range(1, 2 ** levels);
+
+  // Expected values below were checked against reference solutions through the same prelude (2026-12-03).
+  const big = range(0, 5000);
+  mountExercise(document.getElementById("ex-1"), {
+    starter: listStarter("has_cycle(head)"),
+    skill: "implement-list-cycle",
+    fn: "has_cycle",
+    prelude: LIST_PRELUDE,
+    call: "_cycle_list_in",
+    cases: [
+      { label: "1, no cycle", args: [[1], -1], expected: false },
+      { label: "3 -> 2 -> 0 -> -4, tail links to index 1", args: [[3, 2, 0, -4], 1], expected: true },
+      { label: "1 -> 2, tail links to index 0", args: [[1, 2], 0], expected: true },
+      { label: "empty list", args: [[], -1], expected: false, hidden: true },
+      { label: "one node pointing to itself", args: [[1], 0], expected: true, hidden: true },
+      { label: "same value three times, no cycle, 1 -> 1 -> 1", args: [[1, 1, 1], -1], expected: false, hidden: true },
+      { label: "5,000 nodes, tail links to index 2,500", args: [big, 2500], expected: true, maxMs: 200, hidden: true },
+      { label: "5,000 nodes, no cycle", args: [big, -1], expected: false, maxMs: 200, hidden: true },
+    ],
+  });
+
+  const bigFull = full(11); // 2,047 nodes, so its last value is a leaf
+  mountExercise(document.getElementById("ex-2"), {
+    starter: treeStarter("is_subtree(root, sub_root)"),
+    skill: "implement-subtree",
+    fn: "is_subtree",
+    prelude: TREE_PRELUDE,
+    call: "_two_trees_in",
+    cases: [
+      { label: "[1] and [1]", args: [[1], [1]], expected: true },
+      { label: "[3, 4, 5, 1, 2] and [4, 1, 2]", args: [[3, 4, 5, 1, 2], [4, 1, 2]], expected: true },
+      { label: "[3, 4, 5, 1, 2, null, null, null, null, 0] and [4, 1, 2]", args: [[3, 4, 5, 1, 2, null, null, null, null, 0], [4, 1, 2]], expected: false },
+      { label: "match is a leaf deep on the right, [1, 2, 3, null, null, 4, 5] and [5]", args: [[1, 2, 3, null, null, 4, 5], [5]], expected: true, hidden: true },
+      { label: "same values, different shape, [1, 2] and [1, null, 2]", args: [[1, 2], [1, null, 2]], expected: false, hidden: true },
+      { label: "matching top but extra nodes below, [1, 1] and [1]", args: [[1, 1], [1]], expected: true, hidden: true },
+      { label: "first value match is the wrong one, [2, 2, null, 2, null, 3] and [2, 3]", args: [[2, 2, null, 2, null, 3], [2, 3]], expected: true, hidden: true },
+      { label: "2,047 nodes, sub_root is the last leaf", args: [bigFull, [bigFull.length]], expected: true, maxMs: 500, hidden: true },
+      { label: "2,047 nodes, sub_root not there", args: [bigFull, [5000]], expected: false, maxMs: 500, hidden: true },
+    ],
+  });
+
+  mountExercise(document.getElementById("ex-3"), {
+    starter: treeStarter("is_balanced(root)"),
+    skill: "implement-balanced-tree",
+    fn: "is_balanced",
+    prelude: TREE_PRELUDE,
+    call: "_tree_in",
+    cases: [
+      { label: "[]", args: [[]], expected: true },
+      { label: "[3, 9, 20, null, null, 15, 7]", args: [[3, 9, 20, null, null, 15, 7]], expected: true },
+      { label: "[1, 2, 2, 3, 3, null, null, 4, 4]", args: [[1, 2, 2, 3, 3, null, null, 4, 4]], expected: false },
+      { label: "one node, [1]", args: [[1]], expected: true, hidden: true },
+      { label: "two nodes, [1, 2]", args: [[1, 2]], expected: true, hidden: true },
+      { label: "a chain of three, [1, 2, null, 3]", args: [[1, 2, null, 3]], expected: false, hidden: true },
+      { label: "root looks fine, lopsided below, [1, 2, 2, 3, null, null, 3, 4, null, null, 4]", args: [[1, 2, 2, 3, null, null, 3, 4, null, null, 4]], expected: false, hidden: true },
+      { label: "full tree, 12 rows, 4,095 nodes", args: [full(12)], expected: true, maxMs: 1000, hidden: true },
+      { label: "a chain of 200 nodes", args: [leftChain(200)], expected: false, maxMs: 1000, hidden: true },
+    ],
+  });
+
+  mountExercise(document.getElementById("ex-4"), {
+    starter: treeStarter("diameter_of_binary_tree(root)"),
+    skill: "implement-diameter",
+    fn: "diameter_of_binary_tree",
+    prelude: TREE_PRELUDE,
+    call: "_tree_in",
+    cases: [
+      { label: "[1, 2]", args: [[1, 2]], expected: 1 },
+      { label: "[1, 2, 3, 4, 5]", args: [[1, 2, 3, 4, 5]], expected: 3 },
+      { label: "[]", args: [[]], expected: 0 },
+      { label: "one node, [1]", args: [[1]], expected: 0, hidden: true },
+      { label: "[1, 2, 3]", args: [[1, 2, 3]], expected: 2, hidden: true },
+      { label: "longest path skips the root, [1, 2, null, 3, 4, 5, null, null, 6, 7, null, null, 8]", args: [[1, 2, null, 3, 4, 5, null, null, 6, 7, null, null, 8]], expected: 6, hidden: true },
+      { label: "full tree, 12 rows, 4,095 nodes", args: [full(12)], expected: 22, maxMs: 1000, hidden: true },
+      { label: "a chain of 200 nodes", args: [leftChain(200)], expected: 199, maxMs: 1000, hidden: true },
+    ],
+  });
+</script>
+</body>
+</html>

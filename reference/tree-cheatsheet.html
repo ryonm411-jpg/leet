@@ -34,12 +34,31 @@
     left = solve(root.left)     # 2. trust the calls on each side
     right = solve(root.right)
     return combine(root.val, left, right)   # 3. combine</code></pre>
+  <p><strong>Step 0, before the recipe (Lesson 31): say what one call gives back</strong>, a number, a node, or True/False. Every <code>return</code> line, the base case included, gives back that kind, and <code>left</code> and <code>right</code> hold that kind too.</p>
   <table>
-    <tr><th>Problem</th><th>Empty tree</th><th>Combine</th></tr>
-    <tr><td>Sum of values</td><td><code>0</code></td><td><code>root.val + left + right</code></td></tr>
-    <tr><td>Max depth (104)</td><td><code>0</code></td><td><code>1 + max(left, right)</code></td></tr>
-    <tr><td>Invert (226)</td><td><code>None</code></td><td>swap the children, invert both, return <code>root</code></td></tr>
+    <tr><th>Problem</th><th>One call gives back</th><th>Empty tree</th><th>Combine</th></tr>
+    <tr><td>Sum of values</td><td>a number</td><td><code>0</code></td><td><code>root.val + left + right</code></td></tr>
+    <tr><td>Max depth (104)</td><td>a number</td><td><code>0</code></td><td><code>1 + max(left, right)</code></td></tr>
+    <tr><td>Invert (226)</td><td>a node</td><td><code>None</code></td><td>swap the children, invert both, return <code>root</code></td></tr>
+    <tr><td>Same tree (100)</td><td>True/False</td><td>both empty: <code>True</code></td><td><code>left and right</code></td></tr>
   </table>
+  <p><strong>Unwinding:</strong> calls go down to the base case, then answers come back up. Each caller gets its child's answer and builds its own from it. The bottom answer isn't passed up unchanged: <code>total([4, 1, 5])</code> is 10, not 5.</p>
+
+  <h2>A helper that returns something else (Lesson 31)</h2>
+  <p>When the answer at a node needs facts the function doesn't return, write a helper that returns those facts. Balanced (110) returns True/False but needs heights. Diameter (543) returns a path length but needs heights.</p>
+  <pre><code>def diameter_of_binary_tree(root):
+    best = 0
+    def height(node):            # gives back a number: the height
+        nonlocal best            # lets the helper change best
+        if node is None:
+            return 0
+        left = height(node.left)
+        right = height(node.right)
+        best = max(best, left + right)   # longest path bending at this node, in edges
+        return 1 + max(left, right)
+    height(root)
+    return best</code></pre>
+  <p>The simpler way also passes at interview sizes: call a separate <code>height</code> at every node. That's O(n log n) on a bushy tree and O(n²) on a chain. Say so, then offer the one-pass version above.</p>
 
   <h2>Two trees at once</h2>
   <pre><code>def is_same_tree(p, q):
@@ -60,6 +79,9 @@
     <tr><td>Calling yourself without using the answer, so the function returns <code>None</code></td><td>Put <code>return</code> in front, or store the result in a name.</td></tr>
     <tr><td><code>root.left.val</code> when <code>root.left</code> is <code>None</code></td><td>Let the next call handle it: it gets <code>None</code> and hits the base case.</td></tr>
     <tr><td>Comparing values only, so <code>[1, 2]</code> equals <code>[1, null, 2]</code></td><td>Shape matters: check the <code>None</code> cases before the values.</td></tr>
+    <tr><td>Copying the combine line from another problem (<code>return root.val + left + right</code> in Invert, which must return a node)</td><td>Step 0: say what one call gives back, then check every return line against it.</td></tr>
+    <tr><td>Passing a call's answer (True/False) where a node is expected: <code>is_subtree(left, right)</code></td><td>A name holds what the call gave back. Only nodes have <code>.val</code>.</td></tr>
+    <tr><td>Checking only the root (Balanced, Diameter)</td><td>The best or worst spot can be deep inside: check at every node.</td></tr>
     <tr><td>Swapping only the root's children in Invert</td><td>Every node needs the swap, so recurse into both sides.</td></tr>
   </table>
 </main>

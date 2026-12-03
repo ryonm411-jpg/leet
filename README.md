@@ -4,7 +4,7 @@ A teaching workspace for LeetCode-style coding interviews in Python. The goal is
 
 ## Progress snapshot (2026-11-24)
 
-**Lessons done:** 1-18 (18 twice), 21-24. **Not done or not reported yet:** 19, 20, 25 (system design). **Update 2026-12-02:** Lessons 27 and 29 are reported; 28 is written but not reported. Lesson 29 (linked lists): Remove Nth passed unaided, while Reverse, Merge and Cycle needed hints (redo cold about 12-04). Next: Lesson 30 (trees and recursion, starting with a cold Reverse), and Lesson 28 if it isn't done.
+**Lessons done:** 1-18 (18 twice), 21-24. **Not done or not reported yet:** 19, 20, 25 (system design). **Update 2026-12-02:** Lessons 27 and 29 are reported; 28 is written but not reported. Lesson 29 (linked lists): Remove Nth passed unaided, while Reverse, Merge and Cycle needed hints (redo cold about 12-04). Next: Lesson 30 (trees and recursion, starting with a cold Reverse), and Lesson 28 if it isn't done. **Update 2026-12-03:** Lesson 30 reported. Max Depth, Same Tree and Invert passed unaided, and Reverse passed cold. All three recursion quizzes were missed, and Invert and Subtree returned the wrong kind of thing. Next: Lesson 31 (what each call gives back: cold Cycle and Subtree, then Balanced 110 and Diameter 543).
 
 **Next (as of 11-24):** Lesson 26 (loop bounds, smallest-input predictions, cold Squares, "first True" binary search), then Lesson 25 if not done. First Bad Version cold is due about 11-26.
 
